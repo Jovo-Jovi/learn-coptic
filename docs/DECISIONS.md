@@ -345,3 +345,20 @@ off those surfaces. Full cut list: `docs/word-analysis-ux.md`. **Cost:** harvest
 an engine reading. That reading can still be wrong if a stored rule is the wrong match; blank is still required when
 no rule fires. Native words that happen to end in ⲟⲛ / ⲁⲛ / ⲁⲥ (ⲥⲟⲛ، ⲣⲁⲛ) are treated as Greek for letter rules; كي
 is unchanged on those. Stems the six endings miss sit in `spellList` (not a bulk harvest etymology dump).
+
+---
+
+## Part 3 — Decisions after the adoption
+
+### OD-34 — DEV_OS's checks run with npm, and dependencies stay on their current majors
+**Status:** DRAFT — signed when the human merges the intake PR
+**Amends:** OD-05; OD-08 §1 and §3
+**Requested by:** issue #14
+**1.** DEV_OS's checks install with `npm ci` and run the `package.json` scripts with npm. `package-lock.json` is the only lockfile. Nothing in this plan adds `pnpm-lock.yaml`. T01's fence is reissued (version 2) and carries this out. It does not generate a second lockfile.
+**2.** The work stays on T01. `guard:phases` rejects a task id that does not ascend, so a new row cannot be placed ahead of T01. The next open row is T01, and the check suite fails until this work lands, so a row appended after T12 could not unblock it. The two parts of the request are one fence because they cannot merge separately. `guard:deps` audits whenever `package.json` or the lockfile changes, and it fails while a high or critical advisory remains (PR-113). The check suite also fails while `guards`, `typecheck` or `test` is missing, or while `npm run lint` fails. T01's fence therefore does both: the within-major advisory fix (`npm audit fix` with no `--force`, and no new major), then the `guards`, `typecheck` and `test` scripts, one architecture test, the lint ignores, and the lint fixes that make `npm run lint` exit 0. A dependency is changed with npm only. The T01 row's cells stay as they are.
+**3.** The Vercel Install Command and Build Command overrides in OD-05 §3 are not required. Production stays on npm because the repository has no `pnpm-lock.yaml`. Overrides that are already `npm ci` and `npm run build` stay as they are.
+**4.** S17 stays as OD-06 §3 states it. The developer's merge of G-Checks records S17 as PASS, and T01's journal entry says so. This OD does not amend OD-06. `ci` on `main` stays red until that merge.
+**5.** Advisory census on 2026-12-01, command `npm audit --json` against the current lockfile: critical 3, high 10, moderate 14, low 0, total 27. None had `fixAvailable` false. None had `fixAvailable.isSemVerMajor` true. The direct package `next` (pinned `16.3.3`) had a same-major fix version `16.4.6`. This OD waives none of them. If, when T01 runs, a high or critical advisory has no fix except a new major, T01 stops and lists it; the developer decides. A major bump is not authorised.
+**6.** `devos/project.json` `stack.package_manager` is already `npm`. On a Node toolchain, `scripts/devos/run-checks.mjs` runs `npm run <script>` and does not execute `stack.commands`. Those four strings still name pnpm. A product task cannot change `devos/**`. This OD does not schedule a method task to rewrite strings the Node checks do not run. T01 updates the project documents a product task may change.
+**Basis of signature:** the developer; merging the intake pull request is the confirming act.
+**Does not decide:** a new major of any dependency; waiving an advisory; a change to `next.config.ts`, `public/sw.js`, `src/data/json/**` or `src/data/schema/**`; a new storage key, form, route handler or account; editing `CLAUDE.md`, `.claude/**` or `.cursor/**`; rewriting `stack.commands` inside `devos/project.json`.

@@ -37,8 +37,9 @@ fence says so, and then only new or changed code must pass DEV_OS's checks.
 | 7 | S13c: one prayer end to end with a full recording and per-line `startSec`/`endSec`; the active line highlights during playback; tapping a line seeks; the text alone stays a complete lesson with the audio muted | T11 | brief; S13c; OD-25 |
 | 8 | The launch task: production readiness of the live pages (headers, audit, accessibility, speed), no feature | T12 | scope `full`; PR-88 |
 
-The plan has 12 tasks: four for the tests the developer asked for, eight for the open S-steps and readiness. Each
-fits one builder run (`devos-fence-writing` §1).
+The adoption planned 12 tasks: four for the tests the developer asked for, eight for the open S-steps and readiness.
+OD-34 adds no row. `guard:phases` requires task ids to ascend, and T01 is the next open task, so fence version 2 of
+T01 carries the request: the advisory fix and the check scripts land together, and the documents are the second stage.
 
 ## 2. How the open S-steps map
 
@@ -47,7 +48,7 @@ fits one builder run (`devos-fence-writing` §1).
 | S13c synced prayer audio | not started; `khen-efran` points at missing `/audio/prayers/` files | T11 |
 | S14 teaching-set word art | not started; 2 of 121 lexicon rows tagged | T08, T09, T10 |
 | S15 grammar lesson UI | not started; Level 2 stubbed | T06, T07 |
-| S17 composition parse GATE | built; PASS given on the condition that the checks are green | recorded by T01 (OD-06) |
+| S17 composition parse GATE | built; PASS given on the condition that the checks are green | recorded by the developer's merge of G-Checks (OD-06 §3; T01's fence version 2 proves the checks with npm, OD-34) |
 | S18 dictionary and prayer gaps | harvests done; gaps refresh open | T05 (the rest is §3) |
 | S10b word audio | optional, no date | §Later |
 
@@ -62,6 +63,12 @@ fits one builder run (`devos-fence-writing` §1).
   their audio is published (T11 needs one).
 - **Images** for S14: who makes the first themed batch (T10 shows nothing until one is complete).
 
+### Amendments
+
+| OD | Change |
+|---|---|
+| OD-34 | DEV_OS's checks run with npm and `package-lock.json` only. T01's fence version 2 applies the within-major advisory fix and adds the missing check scripts. No `pnpm-lock.yaml`. Amends OD-05 and OD-08 §1 and §3. |
+
 ## Later
 
 Built only when the developer asks with a change request:
@@ -69,7 +76,7 @@ Built only when the developer asks with a change request:
 - **S10b word audio** — teaching set only (147 rows); `AudioClip` is already nullable; no Andreas row is recorded; the
   build never fails on missing word audio.
 - A check on pull requests the developer opens by hand (OD-08 §4).
-- Moving the whole project to one package manager (OD-05).
+- One package manager for the checks and the deploy: decided by OD-34 (npm, `package-lock.json` only).
 
 ## Out of scope
 
