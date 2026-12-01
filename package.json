@@ -10,7 +10,10 @@
     "prebuild": "npm run validate",
     "validate": "tsx scripts/validate.mts",
     "seed:letters": "node scripts/seed-letters.mjs",
-    "extract": "node scripts/extract-from-html.mjs"
+    "extract": "node scripts/extract-from-html.mjs",
+    "guards": "node scripts/guards/run-all.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -18,7 +21,7 @@
     "fuse.js": "^7.5.0",
     "lucide-react": "^1.38.0",
     "motion": "^13.1.1",
-    "next": "16.3.3",
+    "next": "^16.4.6",
     "radix-ui": "^1.6.7",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -33,7 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.3",
+    "eslint-config-next": "^16.4.6",
     "node-html-parser": "^9.0.2",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",

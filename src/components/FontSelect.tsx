@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   COPTIC_FONT_KEY,
   isCopticFace,
@@ -8,17 +8,29 @@ import {
 } from "@/lib/theme";
 
 function readFace(): CopticFace {
-  if (typeof document === "undefined") return "serif";
   const value = document.documentElement.getAttribute("data-coptic-font");
   return value && isCopticFace(value) ? value : "serif";
 }
 
-export function FontSelect() {
-  const [face, setFace] = useState<CopticFace>("serif");
+function serverFace(): CopticFace {
+  return "serif";
+}
 
-  useEffect(() => {
-    setFace(readFace());
-  }, []);
+const fontListeners = new Set<() => void>();
+
+function subscribeFont(listener: () => void): () => void {
+  fontListeners.add(listener);
+  return () => {
+    fontListeners.delete(listener);
+  };
+}
+
+function emitFont(): void {
+  for (const listener of fontListeners) listener();
+}
+
+export function FontSelect() {
+  const face = useSyncExternalStore(subscribeFont, readFace, serverFace);
 
   function onChange(next: CopticFace) {
     document.documentElement.setAttribute("data-coptic-font", next);
@@ -27,7 +39,7 @@ export function FontSelect() {
     } catch {
       /* private mode */
     }
-    setFace(next);
+    emitFont();
   }
 
   return (

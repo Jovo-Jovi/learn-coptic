@@ -24,9 +24,16 @@ export function MeaningPractice({ words }: { words: WordCardModel[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    setDeck(shuffle(words));
-    setIndex(0);
-    setOpen(false);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setDeck(shuffle(words));
+      setIndex(0);
+      setOpen(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [words]);
 
   if (deck.length === 0) {

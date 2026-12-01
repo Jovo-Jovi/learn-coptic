@@ -69,6 +69,31 @@ function sessionGoalFor(state: LeitnerState, ids: string[]): number {
   return Math.min(SESSION_SIZE, dueCardIds(state, ids).length);
 }
 
+function choicesFor(
+  nextId: string,
+  letters: QuizLetter[],
+  words: QuizWord[],
+  lettersById: Record<string, QuizLetter>,
+  wordsById: Record<string, QuizWord>,
+): string[] {
+  if (nextId.startsWith("gs:")) {
+    const letter = lettersById[nextId.slice(3)];
+    if (!letter) return [];
+    return optionSet(letter.nameAr, letters.map((item) => item.nameAr));
+  }
+  if (nextId.startsWith("sg:")) {
+    const letter = lettersById[nextId.slice(3)];
+    if (!letter) return [];
+    return optionSet(letter.glyph, letters.map((item) => item.glyph));
+  }
+  if (nextId.startsWith("wm:")) {
+    const word = wordsById[nextId.slice(3)];
+    if (!word) return [];
+    return optionSet(word.meaningAr, words.map((item) => item.meaningAr));
+  }
+  return [];
+}
+
 export function QuizSession({
   letters,
   words,
@@ -98,6 +123,7 @@ export function QuizSession({
     setState(next);
     setCardId(nextId);
     setPicked(null);
+    setChoices(nextId ? choicesFor(nextId, letters, words, lettersById, wordsById) : []);
   }
 
   function startRound(next: LeitnerState) {
@@ -108,33 +134,27 @@ export function QuizSession({
   }
 
   useEffect(() => {
+    let cancelled = false;
     const loaded = ensureCards(loadLeitner(), ids);
     saveLeitner(loaded);
-    setState(loaded);
     const roundGoal = sessionGoalFor(loaded, ids);
-    setGoal(roundGoal);
-    setAnswered(0);
-    setCardId(roundGoal > 0 ? pickCardId(loaded, ids) : null);
-    setPicked(null);
-  }, [ids]);
-
-  useEffect(() => {
-    if (!cardId || !state) return;
-    if (cardId.startsWith("gs:")) {
-      const letter = lettersById[cardId.slice(3)];
-      if (!letter) return;
-      setChoices(optionSet(letter.nameAr, letters.map((item) => item.nameAr)));
-    } else if (cardId.startsWith("sg:")) {
-      const letter = lettersById[cardId.slice(3)];
-      if (!letter) return;
-      setChoices(optionSet(letter.glyph, letters.map((item) => item.glyph)));
-    } else if (cardId.startsWith("wm:")) {
-      const word = wordsById[cardId.slice(3)];
-      if (!word) return;
-      setChoices(optionSet(word.meaningAr, words.map((item) => item.meaningAr)));
-    }
-    setPicked(null);
-  }, [cardId, letters, lettersById, state, words, wordsById]);
+    const nextId = roundGoal > 0 ? pickCardId(loaded, ids) : null;
+    const nextChoices = nextId
+      ? choicesFor(nextId, letters, words, lettersById, wordsById)
+      : [];
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setState(loaded);
+      setGoal(roundGoal);
+      setAnswered(0);
+      setCardId(nextId);
+      setPicked(null);
+      setChoices(nextChoices);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ids, letters, lettersById, words, wordsById]);
 
   if (!state) {
     return <p className="text-base text-text-dim">بنجهّز الكويز…</p>;

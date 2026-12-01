@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // DEV_OS method files: the engine checks them, and a product task does not change them.
+    "scripts/devos/**",
+    "scripts/guards/**",
+    "devos/**",
+    ".devos/**",
+    ".cursor/**",
   ]),
 ]);
 

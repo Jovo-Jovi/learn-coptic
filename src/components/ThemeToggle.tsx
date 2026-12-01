@@ -1,21 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "@/lib/theme";
 
 type Mode = "light" | "dark";
 
 function readMode(): Mode {
-  if (typeof document === "undefined") return "dark";
   return document.documentElement.classList.contains("light") ? "light" : "dark";
 }
 
-export function ThemeToggle() {
-  const [mode, setMode] = useState<Mode>("dark");
+function serverMode(): Mode {
+  return "dark";
+}
 
-  useEffect(() => {
-    setMode(readMode());
-  }, []);
+const themeListeners = new Set<() => void>();
+
+function subscribeTheme(listener: () => void): () => void {
+  themeListeners.add(listener);
+  return () => {
+    themeListeners.delete(listener);
+  };
+}
+
+function emitTheme(): void {
+  for (const listener of themeListeners) listener();
+}
+
+export function ThemeToggle() {
+  const mode = useSyncExternalStore(subscribeTheme, readMode, serverMode);
 
   function toggle() {
     const next: Mode = readMode() === "dark" ? "light" : "dark";
@@ -27,7 +39,7 @@ export function ThemeToggle() {
     } catch {
       /* private mode */
     }
-    setMode(next);
+    emitTheme();
   }
 
   const label = mode === "dark" ? "فاتح" : "داكن";
