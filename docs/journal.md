@@ -1,3 +1,14 @@
+## 2026-12-01 · T01 · checks with npm
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- T01 carried out OD-34. `next` and `eslint-config-next` stayed on major 16
+  and moved inside it (`16.3.3` to `^16.4.6`). No other direct dependency
+  changed. Scripts added: `guards`, `typecheck`, `test`.
+- Lint fixes in `FontSelect`, `ThemeToggle`, `QuizSession` and
+  `MeaningPractice`. Stored keys and written values are unchanged.
+- Validator: ✓ data valid — 32 letters, 11858 words, 4 prayers, 2 levels
+- S17's GATE is recorded by the developer's merge of G-Checks (OD-06 §3)
+  and is not ticked in `IMPLEMENTATION_PLAN.md`.
+
 ## 2026-09-03 · ship pronounce + gloss
 Model: Cursor Grok 4.6 | Commit: uncommitted | Result: pass
 - ADR-024 and `docs/word-analysis-ux.md`. `src/lib/pronounce.ts` on prayer

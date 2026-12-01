@@ -16,8 +16,4 @@ None.
 
 ## Next action
 
-Before T01's unit is merged, the developer sets the Vercel Install Command to `npm ci` and the Build Command to
-`npm run build` (OD-05 §3). The cycle builds **T01** from `docs/fences/T01.md`: a pnpm lockfile beside npm's, the
-`typecheck` and `test` scripts, one architecture test and DEV_OS's folders out of lint, so that
-`node scripts/devos/run-checks.mjs --strict` exits 0 on the code as it is. Until T01 lands, `ci` on `main` is red; that
-changes nothing in production.
+T01 carried out OD-34 (the five required checks run with npm; dependencies moved only inside their current majors; no `pnpm-lock.yaml`). The developer's merge of G-Checks records S17. No Vercel setting is required. The next product task is T02. `ci` on `main` stays red until that merge.
