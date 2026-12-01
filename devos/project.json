@@ -102,7 +102,8 @@
       "lint": "pnpm run lint",
       "test": "pnpm run test",
       "build": "pnpm run build"
-    }
+    },
+    "package_manager": "npm"
   },
   "agents": {
     "reviewer": {

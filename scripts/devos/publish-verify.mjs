@@ -25,7 +25,10 @@
 //   checks  --out <dir> [--ci <work's ci-results.json>]          the required checks from main's rules (needs DEVOS_ROOT);
 //           PR-94: "guards" is publish's own run, red also when the work job's was
 //   usage   --in <file> --dest <file>                            keeps only well-formed usage records
-//   review-tree --out <dir> --dest <dir>                         the head's files, and .devos/diff.patch, for the review
+//   review-tree --out <dir> --dest <dir>                         the head's files, and .devos/diff.patch, for the review;
+//           E85f (PR-105): on attempt N > 1, also .devos/diff-since-a<N-1>.patch, what changed since the branch's
+//           "Tnn a<N-1>: review" commit, on the files the branch changes against the base (now or at that review)
+//           E86c (PR-108): under main's method files; a method fix's own are in .devos/branch-method/
 //   take-review --out <dir> --from <dir> --task Tnn --attempt N  copies the review file and fences the reviewer wrote;
 //           PR-94: a fence the head already has changes only with a higher Fence version, and each fence taken is
 //           listed in .devos/fence-changes.txt
@@ -58,6 +61,7 @@ export const MAX_FILE = 50 * 1024 * 1024;
 export const MAX_BUNDLE = 1024 * 1024 * 1024;
 const MAX_TEXT = 1024 * 1024;
 const MAX_PATCH = 4 * 1024 * 1024;
+const MAX_SINCE_FILES = 2000;
 const EFFORTS = ["low", "medium", "high", "xhigh"];
 const STATES = ["ok", "continue", "switch", "quota", "error"];
 /** PR-28: the method files. A product task never changes them; the same list as the cycle has always used. */
@@ -846,13 +850,58 @@ function reviewTree(a) {
     cpSync(path.resolve(String(a.evidence)), path.join(dest, ".devos"), { recursive: true, filter: (src) => { try { const st = lstatSync(src); return st.isDirectory() || st.isFile(); } catch { return false; } } });
     rmSync(path.join(dest, ".devos", "usage"), { recursive: true, force: true });
   }
-  for (const own of ["diff.patch", "diff-stat.txt", "ci-results.json"]) rmSync(path.join(dest, ".devos", own), { recursive: true, force: true });
+  for (const own of ["diff.patch", "diff-stat.txt", "ci-results.json", "branch-method"]) rmSync(path.join(dest, ".devos", own), { recursive: true, force: true });
   if (existsSync(path.join(repo, ".devos", "ci-results.json"))) cpSync(path.join(repo, ".devos", "ci-results.json"), path.join(dest, ".devos", "ci-results.json"));
+  // E86c (PR-108): the review runs under main's rules. Main's method files are laid over the review tree, as over the
+  // decision's workspace: the prompt and its template, the config, the skills, the runner, the tools' files and role
+  // kits, and what the reviewer's CLI reads as its own rules (CLAUDE.md, .claude, .cursor). A branch that changes the
+  // method keeps its own in .devos/branch-method/, at the same paths, for the reviewer to read and run.
+  if (s.method_changed) {
+    for (const rel of OVERLAY) {
+      if (existsSync(path.join(dest, rel))) cpSync(path.join(dest, rel), path.join(dest, ".devos", "branch-method", rel), { recursive: true, verbatimSymlinks: true });
+    }
+  }
+  for (const rel of OVERLAY) {
+    rmSync(path.join(dest, rel), { recursive: true, force: true });
+    if (existsSync(path.join(TRUSTED, rel))) cpSync(path.join(TRUSTED, rel), path.join(dest, rel), { recursive: true, verbatimSymlinks: true });
+  }
   let patch = g(["diff", "--no-ext-diff", "--no-textconv", "--no-color", `${s.main_sha}...${s.head}`], { cwd: repo }).stdout;
   if (patch.length > MAX_PATCH) patch = `${patch.slice(0, MAX_PATCH)}\n\n[the diff is cut here at ${MAX_PATCH} bytes; .devos/diff-stat.txt lists every file]\n`;
   writeFileSync(path.join(dest, ".devos", "diff.patch"), patch);
   writeFileSync(path.join(dest, ".devos", "diff-stat.txt"), g(["diff", "--stat=200", "--no-color", `${s.main_sha}...${s.head}`], { cwd: repo }).stdout);
-  console.log(`review tree: ${s.head} in ${dest}; the diff against main in .devos/diff.patch`);
+  console.log(`review tree: ${s.head} in ${dest}, under main's method files; the diff against main in .devos/diff.patch${s.method_changed ? "; the branch's method files in .devos/branch-method/" : ""}`);
+  const since = sinceLastReview(repo, { task: s.task, attempt: Number(s.attempt), head: s.head, base: s.main_sha });
+  if (since) {
+    let text = since.patch || `No file the branch changes differs from ${s.task} a${Number(s.attempt) - 1}'s review (${since.review}).\n`;
+    if (text.length > MAX_PATCH) text = `${text.slice(0, MAX_PATCH)}\n\n[the diff is cut here at ${MAX_PATCH} bytes; its file list is at the top]\n`;
+    writeFileSync(path.join(dest, ".devos", `diff-since-a${Number(s.attempt) - 1}.patch`), text);
+    console.log(`review tree: what changed since ${s.task} a${Number(s.attempt) - 1}'s review (${since.review.slice(0, 12)}) in .devos/diff-since-a${Number(s.attempt) - 1}.patch, ${since.files} file(s)`);
+  } else if (Number(s.attempt) > 1) {
+    console.log(`review tree: no "${s.task} a${Number(s.attempt) - 1}: review" commit on the branch, so this review reads the whole diff`);
+  }
+}
+
+/**
+ * E85f (PR-105): a later attempt's review starts from the last one. The last "Tnn a<N-1>: review" commit on the
+ * branch's first-parent line, and the diff from it to the head (its file list first), on the files the branch changes
+ * against the base now or did at that review: what a base merged meanwhile brought is not the builder's. Null on a first
+ * attempt, or when the branch has no such commit.
+ */
+export function sinceLastReview(repo, { task, attempt, head, base }) {
+  if (!/^T\d{2}$/.test(String(task)) || !(attempt > 1)) return null;
+  const subject = `${task} a${attempt - 1}: review`;
+  const log = g(["log", "--first-parent", "-n", "500", "--format=%H%x09%s", head], { cwd: repo }).stdout.split(/\r?\n/);
+  const hit = log.map((line) => line.split("\t")).find(([, s]) => s === subject || String(s ?? "").startsWith(`${subject} `));
+  if (!hit) return null;
+  const review = hit[0];
+  const names = new Set();
+  for (const range of [`${base}...${head}`, `${base}...${review}`]) {
+    for (const name of g(["diff", "--name-only", "--no-renames", "-z", range], { cwd: repo }).stdout.split("\0")) if (name) names.add(name);
+  }
+  // The branch's own files that changed since that review (literal pathspecs: GIT_LITERAL_PATHSPECS).
+  const files = g(["diff", "--name-only", "--no-renames", "-z", review, head], { cwd: repo }).stdout.split("\0").filter((name) => name && names.has(name)).sort().slice(0, MAX_SINCE_FILES);
+  const patch = files.length ? g(["diff", "--stat=200", "--patch", "--no-ext-diff", "--no-textconv", "--no-color", "--no-renames", review, head, "--", ...files], { cwd: repo }).stdout : "";
+  return { review, patch, files: files.length };
 }
 
 /** A fence's `Fence version` (its head's `- Fence version: 3`, `v3` or `**v3 · date**`), or 0 when it has none. */
@@ -1009,6 +1058,10 @@ function sync(a) {
   emit({ moved: "true", code_moved: code.length ? "true" : "false", conflict: "", head: merged });
 }
 
+// E85e (PR-104): a GitHub server error during the push is tried again, 3 times (10, 30 and 60 s; DEVOS_PUSH_RETRY_WAIT);
+// a refusal (a rule, a lease, a missing permission) never is.
+export const PUSH_SERVER_ERROR = /The requested URL returned error: 5\d\d|RPC failed; HTTP 5\d\d|HTTP 5\d\d|Connection reset by peer|unexpected disconnect|early EOF|Could not resolve host/i;
+
 function push(a) {
   const out = path.resolve(String(a.out ?? ""));
   const s = readState(out);
@@ -1018,7 +1071,14 @@ function push(a) {
   const remote = remoteOf(a);
   // PR-92: a fresh intake plan replaces the old plan on its branch, and only the one this run saw there.
   const lease = !a.to && s.lease && /^[0-9a-f]{40}$/.test(String(s.lease)) && /^intake\/issue-\d+$/.test(String(s.branch)) ? [`--force-with-lease=${to}:${s.lease}`] : [];
-  const r = g(["push", "--porcelain", ...lease, remote, `${s.head}:${to}`], { cwd: repo, auth: true, allowFail: true });
+  const waits = String(process.env.DEVOS_PUSH_RETRY_WAIT ?? "10 30 60").trim().split(/\s+/).filter(Boolean).map(Number);
+  let r;
+  for (let tries = 0; ; tries += 1) {
+    r = g(["push", "--porcelain", ...lease, remote, `${s.head}:${to}`], { cwd: repo, auth: true, allowFail: true });
+    if (r.status === 0 || tries >= waits.length || !PUSH_SERVER_ERROR.test(`${r.stdout}\n${r.stderr}`)) break;
+    console.log(`push: GitHub answered with a server error; trying again in ${waits[tries]} s (${tries + 1} of ${waits.length})`);
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.max(0, waits[tries]) * 1000);
+  }
   if (r.status !== 0) {
     const text = `${r.stdout}\n${r.stderr}`;
     console.log(text.trim().split(/\r?\n/).slice(-8).join("\n"));

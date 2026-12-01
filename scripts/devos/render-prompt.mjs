@@ -10,6 +10,7 @@ import { P, parsePhases, waitsOnTaskPr, isMethodRow, taskAfter, config, fail } f
 import { poolText } from "./agents.mjs";
 import { motionCounts } from "./screens.mjs";
 import { skillsBlock } from "./skills.mjs";
+import { tool as agentTool } from "./tools.mjs";
 
 function screensLine(screens) {
   const manifestPath = P(".devos/screens/motion.json");
@@ -37,7 +38,7 @@ function commonVars(cfg, rows) {
       ? "\n**This run continues an earlier one that stopped (usage limit or no decision).** Its partial files are already in the tree on this branch (`git diff --stat origin/main...HEAD`). Read them, verify them against the repository, and complete them. Do not start over, renumber, or duplicate what is there: task ids already added on this branch stand, and the next free id below applies only to tasks you still add.\n"
       : "",
     // PR-54: the builder's tool by its name (the runner passes the pool pick's tool).
-    BUILDER_TOOL: { cursor: "Cursor", claude: "Claude Code", codex: "Codex", gemini: "Gemini" }[env.DEVOS_BUILDER_TOOL] || env.DEVOS_BUILDER_TOOL || "the builder agent",
+    BUILDER_TOOL: agentTool(env.DEVOS_BUILDER_TOOL)?.label || env.DEVOS_BUILDER_TOOL || "the builder agent",
     // PR-99: the builder as the run kept it; else the developer's default builder, at the fence's effort.
     // E85c (PR-103): the review job names the attempt's model DEVOS_BUILT_MODEL, never the developer's DEVOS_BUILDER_MODEL,
     // which config() makes the default builder's model.
@@ -62,6 +63,9 @@ export function renderPrompt(role, task, attempt) {
   const next = taskAfter(rows, task);
   const prevReview = `docs/reviews/${task}-a${attempt - 1}.md`;
   const hasPrev = attempt > 1 && existsSync(P(prevReview));
+  // E85f (PR-105): main's review-tree wrote what changed since the last review; this review starts from that one.
+  const since = `.devos/diff-since-a${attempt - 1}.patch`;
+  const hasSince = role === "reviewer" && hasPrev && existsSync(P(since));
 
   const vars = {
     ...commonVars(cfg, rows),
@@ -87,6 +91,18 @@ export function renderPrompt(role, task, attempt) {
     // PR-55: the skill files this role reads for the task's layers and the project's stack.
     SKILLS_BLOCK: role === "builder" || role === "reviewer" ? skillsBlock(task, role, cfg) : "",
     PREV_REVIEW_LINE: hasPrev ? `- \`${prevReview}\`: your previous verdict on this task.\n` : "",
+    LATER_ATTEMPT_BLOCK: hasSince
+      ? [
+        "",
+        `**This is attempt ${attempt}: start from your last review (PR-105).** \`${since}\` is what changed on the branch since your review of attempt ${attempt - 1} (\`${prevReview}\`), its file list first.`,
+        "",
+        `1. Judge again each FAIL line of that verdict, and each point of the fence's "Attempt ${attempt} focus", against this diff and the new evidence.`,
+        "2. A line that passed stays PASS, citing that review, unless this diff touches what proved it (its files, its test or its check's evidence); then judge it again. In a deep review, read every changed line of this diff's critical paths.",
+        "3. Every check ran again in the work job: a red or missing required check fails this attempt, whatever the last review said.",
+        "4. Read `.devos/diff.patch`, the whole branch against main, only where this diff needs its context.",
+        "",
+      ].join("\n")
+      : "",
     RISK3_LINE: row.risk >= 3
       ? "This is **risk 3**: you are the heavyweight review (Dev OS §11). Read every changed line of the critical paths, not a sample."
       : "",

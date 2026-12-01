@@ -6,17 +6,20 @@
 //
 // Usage:
 //   node scripts/devos/supervisor.mjs scan   [--dry-run]   → .devos/supervisor/{facts,incidents}.json
-//   node scripts/devos/supervisor.mjs act    [--dry-run] [--claude .devos/supervisor/claude.json]
+//   node scripts/devos/supervisor.mjs act    [--dry-run] [--opinion .devos/supervisor/opinion/opinion.json]
 //   node scripts/devos/supervisor.mjs approve --comment-id <id> --body "<comment>"
 // Env: GH_TOKEN (the workflow's built-in token: reads and reports), OWNER_TOKEN (DEVOS_PAT, only in the steps that act:
 // a dispatch, a re-run, a `/devos revise`, an issue the owner approved, a rescue), REPO, EVENT_NAME, WF_NAME, WF_RUN_ID,
 // WF_CONCLUSION.
 //
 // PR-95: a run whose title names no task ("devos next") takes it from its artifacts (devos-T28-a1); the evidence is the
-// failed steps' own log (gh run view --log-failed), or the reason no log could be read. What Claude Code wrote is shown
-// only inside a fenced block under a fixed heading: no link, image or mention renders from it.
+// failed steps' own log (gh run view --log-failed), or the reason no log could be read. What the second opinion wrote is
+// shown only inside a fenced block under a fixed heading: no link, image or mention renders from it.
 //
-// PR-94: what Claude Code diagnoses is data. An action it chooses that writes text (an issue, a `/devos revise`) is only
+// E87b (PR-110): the second opinion is the project's reviewer agent's, whatever its tool, run in its own job
+// (devos-second-opinion.yml); act reads its answer from the agent output contract (--opinion).
+//
+// PR-94: what the second opinion diagnoses is data. An action it chooses that writes text (an issue, a `/devos revise`) is only
 // proposed: the report shows its exact text and nothing is posted until you reply `/devos approve <id>`. Its text never
 // carries HTML, so it cannot hide a marker; only this workflow's own comments are read as the supervisor's history, and
 // of each, only its last marker.
@@ -228,8 +231,14 @@ const taskOfRun = (r) => {
   return runTask(r.title, (a?.artifacts ?? []).map((x) => x.name));
 };
 
-// ---------- incident rules (cheap first; Claude only for what no rule explains) ----------
+// ---------- incident rules (cheap first; the second opinion only for what no rule explains) ----------
 const ENV_RE = /ECONNRESET|ETIMEDOUT|EAI_AGAIN|Could not resolve host|50[234] (Bad Gateway|Service Unavailable|Gateway Timeout)|rate limit exceeded|toomanyrequests|failed to pull|registry\.npmjs\.org.*(timeout|ECONN)|The operation was canceled|runner has received a shutdown signal|lost communication with the server/i;
+
+// E85e (PR-104): GitHub's own server error, as gh prints it ("HTTP 502: Bad Gateway (https://api.github.com/…)"), or as
+// main's gh stand-in reports it when its retries ran out (gh-retry.sh). ENV_RE's "502 Bad Gateway" never matched it.
+const GITHUB_5XX_RE = /\bHTTP 5\d\d\b|gh-retry: GitHub answered|push: GitHub answered with a server error/;
+// E85e (PR-104): the checks stop at install because the package manager they use finds no lockfile: set-up, not code.
+const LOCKFILE_RE = /ERR_PNPM_NO_LOCKFILE|can only install with an existing package-lock\.json|The lockfile would have been created by this install, which is explicitly forbidden/;
 
 const FONTS_RE = /Google Fonts download failed|could not download the Google Fonts|next\/font\/google queries|fonts\.(googleapis|gstatic)\.com|Failed to fetch .*Google Fonts/i;
 
@@ -255,10 +264,14 @@ function detect(facts) {
   // deploy failure is only reported.
   if (["ci", "devos-deploy"].includes(facts.event.workflow) && facts.event.conclusion === "failure" && facts.event.run) {
     const run = Number(facts.event.run), f = failingStep(run);
-    const outside = ENV_RE.test(f.tail) || FONTS_RE.test(f.tail);
+    const outside = ENV_RE.test(f.tail) || FONTS_RE.test(f.tail) || GITHUB_5XX_RE.test(f.tail);
     const base = { kind: "main-failure", task: "", attempt: 0, run, url: `https://github.com/${REPO}/actions/runs/${run}`, step: f.step, evidence: f.tail.slice(-6000) };
-    if (facts.event.workflow === "ci") {
-      add({ ...base, key: `main:ci:${run}`, cause: outside ? `the checks on main failed on an outside service (${FONTS_RE.test(f.tail) ? "the Google Fonts download" : "the network"}), not on the code` : "", action: outside ? "rerun-failed" : "ask-claude" });
+    if (facts.event.workflow === "ci" && !outside && LOCKFILE_RE.test(f.tail)) {
+      add({ ...base, key: `main:ci:${run}`, action: "report",
+        cause: `the checks on main stop at install: the package manager they use finds no lockfile in the repository (${f.tail.match(LOCKFILE_RE)[0]}). This is set-up, not code`,
+        owner_steps: "- If an open task adds the lockfile, its merge makes main green: nothing to do.\n- Otherwise commit the lockfile of the package manager the checks use (`stack.package_manager` in devos/project.json; npm: package-lock.json, pnpm: pnpm-lock.yaml, yarn: yarn.lock, bun: bun.lock), on a branch with a pull request." });
+    } else if (facts.event.workflow === "ci") {
+      add({ ...base, key: `main:ci:${run}`, cause: outside ? `the checks on main failed on an outside service (${FONTS_RE.test(f.tail) ? "the Google Fonts download" : "the network"}), not on the code` : "", action: outside ? "rerun-failed" : "ask-opinion" });
     } else {
       const untouched = /site was not deployed|the app did not move|before the app moves/i.test(f.tail);
       add({ ...base, key: `main:deploy:${run}`, safe_deploy: outside && untouched, action: outside && untouched ? "rerun-failed" : "report",
@@ -290,6 +303,11 @@ function detect(facts) {
     } else if (/the review job ended .* the review runs again \(review only\)/.test(f.tail)) {
       // E85 (PR-101): publish pushed the builder's work and stopped, as the review job gave no review of it.
       add({ ...base, key: `${task}:a${attempt}:review-job`, review_only: true, action: "redispatch", cause: "the review job ended with no review of this attempt; the builder's work is on the branch, so only the checks and the review run again" });
+    } else if (GITHUB_5XX_RE.test(f.tail)) {
+      // E85e (PR-104): a GitHub server error that outlasted publish's retries. The failed jobs run again; the review job
+      // succeeded, and its artifact stays with the run, so no AI runs again.
+      add({ ...base, key: `${task}:a${attempt}:github-5xx:${f.step}`, action: "rerun-failed",
+        cause: `GitHub answered with a server error (${(f.tail.match(/HTTP 5\d\d/) || ["HTTP 5xx"])[0]}) in "${f.step || f.job || "?"}"; the failed jobs run again, and the review is kept` });
     } else if (/has timed out/.test(f.tail)) {
       add({ ...base, key: `${task}:a${attempt}:step-timeout`, cause: `step "${f.step}" timed out`, action: "redispatch" });
     } else if (ENV_RE.test(f.tail) || /^(Install|Set up|Run actions\/|Supabase CLI|Firebase CLI|Local module services|Check out)/.test(f.step)) {
@@ -297,7 +315,7 @@ function detect(facts) {
     } else if (/no Cursor key|no Claude|set secret|Setup needed|permission/i.test(f.tail)) {
       add({ ...base, key: `${task}:setup`, cause: "a missing secret, variable or permission", action: "setup" });
     } else {
-      add({ ...base, key: `${task}:a${attempt}:unknown:${f.step}`, cause: "", action: "ask-claude" });
+      add({ ...base, key: `${task}:a${attempt}:unknown:${f.step}`, cause: "", action: "ask-opinion" });
     }
   }
 
@@ -323,10 +341,10 @@ function detect(facts) {
           const conflict = /conflicts with this task's work/.test(f.tail);
           add({ ...base, run: Number(runId), step: f.step, evidence: f.tail.slice(-6000),
             key: `${task}:a${attempt}:runner:${f.step}`, cause: conflict ? "main changed during the run and the push conflicted" : "",
-            action: conflict ? (rescue ? "recover-rescue" : "redispatch") : ENV_RE.test(f.tail) ? "redispatch" : "ask-claude", rescue });
+            action: conflict ? (rescue ? "recover-rescue" : "redispatch") : ENV_RE.test(f.tail) ? "redispatch" : "ask-opinion", rescue });
         }
       } else {
-        add({ ...base, key: `${task}:a${attempt}:halt`, cause: "", action: "ask-claude" });
+        add({ ...base, key: `${task}:a${attempt}:halt`, cause: "", action: "ask-opinion" });
       }
     }
     if (pr.labels.includes("devos:quota-wait") && !busy) {
@@ -456,7 +474,7 @@ function history(issue) {
   return historyOf(allComments(issue));
 }
 
-// ---------- what Claude Code wrote: data, never markup or a command ----------
+// ---------- what the second opinion wrote: data, never markup or a command ----------
 const AI_ACTIONS = ["redispatch", "rerun-failed", "revise-continue", "revise-with-note", "method-issue", "request-issue", "setup", "none"];
 /** Plain text from the diagnosis: no HTML (so no hidden marker), no NUL, at most `max` characters. */
 function aiText(value, max = 2000) {
@@ -532,9 +550,9 @@ function report(issue, i, outcome) {
   const lines = [
     `### ${icon} Dev OS supervisor · ${i.task || "—"}${i.attempt ? ` · attempt ${i.attempt}` : ""} · ${i.kind}`,
     "",
-    // PR-95 (F1): what Claude Code wrote stays inside one fenced block, so nothing in it renders or notifies anyone.
-    `**What happened:** ${i.ai ? "see Claude's reading below" : i.cause || "unknown"}${i.url ? ` ([run](${i.url}))` : ""}${i.pr ? ` · PR #${i.pr}` : ""}`,
-    i.ai ? `\n**Claude's reading of the logs** (unverified: the logs include text the builder wrote):\n\n${fenced([
+    // PR-95 (F1): what the second opinion wrote stays inside one fenced block, so nothing in it renders or notifies anyone.
+    `**What happened:** ${i.ai ? "see the reviewer agent's reading below" : i.cause || "unknown"}${i.url ? ` ([run](${i.url}))` : ""}${i.pr ? ` · PR #${i.pr}` : ""}`,
+    i.ai ? `\n**The reviewer agent's reading of the logs** (\`${i.ai_by}\`; unverified: the logs include text the builder wrote):\n\n${fenced([
       i.cause ? `Cause: ${i.cause}` : "", i.explanation, i.owner_steps ? `Steps it suggests:\n${i.owner_steps}` : "",
     ].filter(Boolean).join("\n\n"))}` : "",
     `\n**What I did:** ${outcome.note}`,
@@ -562,15 +580,19 @@ if (cmd === "scan") {
   const incidents = detect(facts).filter((i) => !old.has(i.key));
   writeFileSync(`${DIR}/incidents.json`, JSON.stringify(incidents, null, 2));
   const aiToday = hist.filter((h) => h.ai && h.day === today()).length;
-  const needAi = incidents.some((i) => i.action === "ask-claude") && aiToday < S.max_ai_per_day;
+  const needAi = incidents.some((i) => i.action === "ask-opinion") && aiToday < S.max_ai_per_day;
   console.log(`supervisor: ${incidents.length} incident(s); active cycle runs: ${facts.active.length}; AI today: ${aiToday}/${S.max_ai_per_day}`);
   for (const i of incidents) console.log(`  - ${i.kind} ${i.task} → ${i.action}${i.cause ? ` (${i.cause})` : ""}`);
-  emit({ incidents: String(incidents.length), ask_claude: needAi ? "true" : "false", issue: String(issue || "") });
+  emit({ incidents: String(incidents.length), ask_opinion: needAi ? "true" : "false", issue: String(issue || "") });
 } else if (cmd === "act") {
   const facts = existsSync(`${DIR}/facts.json`) ? JSON.parse(readFileSync(`${DIR}/facts.json`, "utf8")) : collect();
   const incidents = existsSync(`${DIR}/incidents.json`) ? JSON.parse(readFileSync(`${DIR}/incidents.json`, "utf8")) : detect(facts);
-  const cl = opt("claude") && existsSync(opt("claude")) ? JSON.parse(readFileSync(opt("claude"), "utf8")) : null;
-  const ai = cl?.structured_output?.incidents || cl?.incidents || [];
+  // E87b (PR-110): the second opinion's run in the agent output contract; its answer is structured_output.
+  let cl = null;
+  try { cl = opt("opinion") && existsSync(opt("opinion")) ? JSON.parse(readFileSync(opt("opinion"), "utf8")) : null; } catch { cl = null; }
+  const ai = Array.isArray(cl?.structured_output?.incidents) ? cl.structured_output.incidents : [];
+  // Its tool and model, as a code span of plain characters: nothing in them renders a link or a mention.
+  const by = String(`${cl?.agent ?? ""} ${cl?.model ?? ""}`).replace(/[^A-Za-z0-9 ._/+-]/g, "").trim().slice(0, 80) || "unnamed";
   const issue = supervisorIssue(Number(opt("issue")) || 0);
   const hist = history(issue);
   const old = reportedKeys(hist);
@@ -578,14 +600,19 @@ if (cmd === "scan") {
     if (old.has(i.key)) { console.log(`already reported: ${i.key}`); continue; }
     old.add(i.key);
     if (!i.pr && i.task) i.pr = (facts.task_prs || []).find((p) => p.head === `task/${i.task}`)?.number;
-    if (i.action === "ask-claude") {
+    if (i.action === "ask-opinion") {
       const d = ai.find((a) => a.id === i.id);
       if (!d) { report(issue, i, { done: false, escalate: true, note: "no rule explains this and no diagnosis was available; a person needs to look at the run" }); continue; }
       // PR-94: the diagnosis is data: plain text, bounded, and an action from the fixed list or none.
-      Object.assign(i, { ai: true, cause: aiText(d.cause, 300), explanation: aiText(d.explanation, 2000), owner_steps: aiText(d.owner_steps, 2000),
+      Object.assign(i, { ai: true, ai_by: by, cause: aiText(d.cause, 300), explanation: aiText(d.explanation, 2000), owner_steps: aiText(d.owner_steps, 2000),
         action: AI_ACTIONS.includes(d.action) ? d.action : "escalate", note: aiText(d.note, 1500), issue_title: aiText(d.issue_title, 120), issue_body: aiText(d.issue_body, 6000) });
     }
     const seen = hist.filter((h) => h.key === i.key && h.done).length;
+    // E85e (PR-104): a set-up cause on main is reported with its steps; nothing is re-run and no AI is asked.
+    if (i.action === "report" && i.owner_steps) {
+      report(issue, i, { done: false, note: "nothing re-run and no AI asked: this is set-up, not code (the steps below)" });
+      continue;
+    }
     if (i.action === "report") {
       report(issue, i, { done: false, escalate: true, note: "I never re-run a production deploy; the deploy doctor's comment and the run log say what failed. Re-run devos-deploy (production) once it is fixed" });
       continue;
@@ -599,7 +626,7 @@ if (cmd === "scan") {
       continue;
     }
     if (["method-issue", "request-issue"].includes(i.action)) {
-      // PR-94: only Claude Code chooses these, and an issue it would open is a proposal until you approve its exact text.
+      // PR-94: only the second opinion chooses these, and an issue it would open is a proposal until you approve its exact text.
       if (hist.some((h) => h.key === i.key && h.action === i.action && h.day === today())) continue;
       const label = i.action === "method-issue" ? "devos:method" : "devos:request";
       const title = (i.issue_title || `${i.action === "method-issue" ? "Method fix" : "Request"}: ${i.cause}`).slice(0, 120);
@@ -619,7 +646,7 @@ if (cmd === "scan") {
       report(issue, i, { done: false, pending: { kind: "revise", pr: i.pr, note: i.note }, note: `proposed a revision of PR #${i.pr}` });
       continue;
     }
-    // PR-94: a continuation Claude Code chose posts a command as you: it waits for your approval too, with fixed words.
+    // PR-94: a continuation the second opinion chose posts a command as you: it waits for your approval too, with fixed words.
     if (i.action === "revise-continue" && i.ai) {
       report(issue, i, { done: false, pending: { kind: "continue", pr: i.pr, text: continueText(`Approved by the owner from the Dev OS supervisor, ${i.id}`) }, note: `proposed a continuation of PR #${i.pr}` });
       continue;
@@ -637,12 +664,14 @@ if (cmd === "scan") {
     else console.log(`deferred: ${i.key}: ${out.note}`);
   }
 } else if (cmd === "classify") {
-  // Diagnostics: how the rules read one past cycle run (no action, nothing posted).
+  // Diagnostics: how the rules read one past run (no action, nothing posted): a cycle run, or (E85e) with --workflow ci
+  // or devos-deploy, a run of main's checks or deploy.
   const runId = opt("run");
+  const workflow = opt("workflow") || "devos-cycle";
   const r = api(`repos/${REPO}/actions/runs/${runId}`);
-  const facts = { event: { workflow: "devos-cycle", conclusion: r.conclusion, run: String(runId) }, active: [], task_prs: [], intake_prs: [], rescues: [], next_task: null,
-    runs: [{ id: r.id, title: r.display_title, status: r.status, conclusion: r.conclusion, created: r.created_at, updated: r.updated_at, url: r.html_url }] };
-  for (const i of detect(facts)) console.log(JSON.stringify({ kind: i.kind, task: i.task, attempt: i.attempt, step: i.step, key: i.key, cause: i.cause, action: i.action, rescue: i.rescue || null, review_only: Boolean(i.review_only) }));
+  const facts = { event: { workflow, conclusion: r.conclusion, run: String(runId) }, active: [], task_prs: [], intake_prs: [], rescues: [], next_task: null,
+    runs: workflow === "devos-cycle" ? [{ id: r.id, title: r.display_title, status: r.status, conclusion: r.conclusion, created: r.created_at, updated: r.updated_at, url: r.html_url }] : [] };
+  for (const i of detect(facts)) console.log(JSON.stringify({ kind: i.kind, task: i.task, attempt: i.attempt, step: i.step, key: i.key, cause: i.cause, action: i.action, rescue: i.rescue || null, review_only: Boolean(i.review_only), ...(i.owner_steps ? { owner_steps: i.owner_steps } : {}) }));
 } else if (cmd === "approve") {
   const body = opt("body"); const m = body.match(/^\/devos (approve|reject) ([A-Za-z0-9-]{1,80})(\s|$)/);
   if (!m) process.exit(0);

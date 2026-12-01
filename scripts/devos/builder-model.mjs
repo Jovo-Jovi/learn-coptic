@@ -13,6 +13,7 @@
 // Emits: model, effort, fast, source, note
 import { existsSync, readFileSync } from "node:fs";
 import { P, emit } from "./lib.mjs";
+import { tool as agentTool } from "./tools.mjs";
 
 const arg = (n, d = "") => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? (process.argv[i + 1] ?? d) : d; };
 const EFFORTS = ["low", "medium", "high", "xhigh"];
@@ -51,6 +52,19 @@ function familyId() {
 export function idEffort(id) {
   const named = NAMED_EFFORT.exec(String(id ?? ""));
   return named ? { effort: named[1] || named[2] || "", fast: named[0].includes("fast") } : { effort: "", fast: false };
+}
+
+/**
+ * E85e (PR-104): an agent run's effort as its progress line shows it. A model id that names its effort (Cursor's
+ * grok-4.7-xhigh) is labelled so, since the run takes no other; then the developer's effort; then none, and why.
+ */
+export function effortLabel(tool, model, effort) {
+  const named = idEffort(model).effort;
+  if (named) return `${named}, from the model name`;
+  const given = String(effort ?? "").trim();
+  if (given) return given;
+  if (agentTool(tool)?.effort === "model") return "none: the model name names none";
+  return tool ? `none: ${tool} takes no effort` : "none";
 }
 
 export function resolve({ task, effortIn = "fence", fastIn = "fence", modelsText = "" }) {
