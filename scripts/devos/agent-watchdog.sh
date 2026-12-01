@@ -10,8 +10,11 @@
 #             (a "devos-stall:" line is appended to the stderr file)
 #        126  nothing changed at all (tree, stdout, stderr) for DEVOS_IDLE_STOP minutes (default 30):
 #             the run is stuck (a "devos-stuck:" line is appended to the stderr file)
-# Progress: every DEVOS_REPORT_EVERY seconds (default 300) and at the end, DEVOS_WATCHDOG_REPORT (a
-# command) is called with <elapsed-min> <files-changed> <idle-min> [final text].
+# Progress (E85e, PR-104): at the start, every DEVOS_REPORT_EVERY seconds (default 60) and at the end, one line in the
+# log (progress.sh line): <stage> · <tool> <model> · effort <label> · <minutes> min · <files> file(s) changed, the last
+# action, and how long the run has been quiet. The stage is DEVOS_PROGRESS_STAGE or DEVOS_USAGE_STAGE, the tool and the
+# model are read from the command line, the effort is DEVOS_PROGRESS_EFFORT or DEVOS_BUILDER_EFFORT. DEVOS_WATCHDOG_REPORT
+# (a command), when set, is also called with <elapsed-min> <files-changed> <idle-min> [final text].
 # Activity is any of: the tree changing, the CLI writing output, or the run's processes using CPU
 # (DEVOS_CPU_ACTIVE seconds or more per check: a build or a test suite is work, a hung server is not).
 # With `--output-format stream-json` the CLI prints one line per message and tool call: the last
@@ -31,12 +34,16 @@
 set -u
 budget=$1; stall=$2; out=$3; err=$4; shift 4
 tick=${DEVOS_WATCHDOG_TICK:-20}; unit=${DEVOS_WATCHDOG_UNIT:-60}   # tests shrink these
-idle_stop=${DEVOS_IDLE_STOP:-30}; report_every=${DEVOS_REPORT_EVERY:-300}; cpu_active=${DEVOS_CPU_ACTIVE:-5}
+idle_stop=${DEVOS_IDLE_STOP:-30}; report_every=${DEVOS_REPORT_EVERY:-60}; cpu_active=${DEVOS_CPU_ACTIVE:-5}
 last_file="$(dirname "$out")/builder-last-action"
 report=${DEVOS_WATCHDOG_REPORT:-}
 [ "${1:-}" = "--" ] && shift
 usage_command=${1:-}; usage_model=auto; prev=""
 for a in "$@"; do [ "$prev" = "--model" ] && usage_model=$a; prev=$a; done
+# E85e (PR-104): the progress line names the tool, not its command (Cursor's CLI is `agent`): the runner's
+# DEVOS_AGENT_TOOL, else the tool whose devos/agents/<id>.json lists the command (E86, PR-106).
+progress_tool=${DEVOS_AGENT_TOOL:-$(node "$(dirname "$0")/tools.mjs" of "${usage_command:-agent}" 2>/dev/null || basename "${usage_command:-agent}")}
+progress="$(cd "$(dirname "$0")" && pwd)/progress.sh"
 
 # A stream kept from an earlier run (another tool) never stands for this one.
 rm -f "$out.stream.jsonl"
@@ -48,9 +55,11 @@ own=$(ps -o sid= -p $$ 2>/dev/null | tr -d ' ')
 # Never 0 (pkill's "this session") and never the watchdog's own session.
 case "$old" in ''|0|*[!0-9]*) ;; *) [ "$old" = "$own" ] || pkill -KILL -s "$old" 2>/dev/null ;; esac
 # PR-90: the slots accounts.sh reads, and every other credential name the cycle has ever held, never reach the agent.
+# E86 (PR-106): every tool's slots are named in its devos/agents/<id>.json (tools.mjs slots); with no list, no run.
+if ! slots=$(node "$(dirname "$0")/tools.mjs" slots); then echo "agent-watchdog: the tools' key names could not be read; no run" >&2; exit 1; fi
 strip=()
-for name in DEVOS_PROGRESS_TOKEN GH_TOKEN GITHUB_TOKEN DEVOS_PAT DEVOS_MEDIA_XAI_KEY VERCEL_TOKEN VERCEL_AUTOMATION_BYPASS_SECRET \
-  CURSOR_KEY_1 CURSOR_KEY_2 CLAUDE_OAUTH_1 CLAUDE_OAUTH_2 CLAUDE_APIKEY_1 CLAUDE_APIKEY_2 CODEX_KEY_1 CODEX_KEY_2 GEMINI_KEY_1 GEMINI_KEY_2; do
+# E86b (PR-107): and the generic names a job's keys arrive under (DEVOS_KEY_N, DEVOS_ALT_N).
+for name in DEVOS_PROGRESS_TOKEN GH_TOKEN GITHUB_TOKEN DEVOS_PAT DEVOS_MEDIA_XAI_KEY VERCEL_TOKEN VERCEL_AUTOMATION_BYPASS_SECRET DEVOS_KEY_1 DEVOS_KEY_2 DEVOS_ALT_1 DEVOS_ALT_2 $slots; do
   strip+=(-u "$name")
 done
 env "${strip[@]}" setsid "$@" < "${DEVOS_STDIN:-/dev/null}" > "$out" 2> "$err" &
@@ -96,6 +105,15 @@ unstream() {
   if [ -n "$r" ]; then printf '%s\n' "$r" > "$out"; else tail -n 200 "$out.stream.jsonl" > "$out"; fi
 }
 say() {  # elapsed files idle [final]
+  local what act
+  what="$2 file(s) changed"
+  act=$({ tr -d '`' < "$last_file"; } 2>/dev/null | head -c 160)
+  [ -n "$act" ] && what="$what · last action: $act"
+  [ "${3:-0}" -ge 5 ] && what="$what · quiet for $3 min"
+  [ -n "${4:-}" ] && what="$(printf '%s' "$4" | sed 's/\*\*//g') · $what"
+  DEVOS_PROGRESS_STAGE="${DEVOS_PROGRESS_STAGE:-${DEVOS_USAGE_STAGE:-agent}}" DEVOS_PROGRESS_TOOL="$progress_tool" \
+    DEVOS_PROGRESS_MODEL="$usage_model" DEVOS_PROGRESS_EFFORT="${DEVOS_PROGRESS_EFFORT:-${DEVOS_BUILDER_EFFORT:-}}" \
+    timeout 20 bash "$progress" line "$1" "$what" 2>/dev/null || true
   [ -n "$report" ] || return 0
   timeout 30 $report "$@" >/dev/null 2>&1 || true
 }

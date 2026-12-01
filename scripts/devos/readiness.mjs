@@ -5,7 +5,8 @@
 // PASS (PR-08):
 //   headers        every page sends Strict-Transport-Security (a year at least), a Content-Security-Policy,
 //                  X-Content-Type-Options nosniff, a Referrer-Policy and frame protection, and no X-Powered-By;
-//   audit          `pnpm audit` finds no high or critical advisory (Node first, PR-85), whatever the task changed;
+//   audit          the project's own package manager's audit finds no high or critical advisory the owner has not
+//                  waived (guards.audit_waivers; Node first, PR-85, PR-113), whatever the task changed;
 //   accessibility  axe (WCAG 2.2 AA tags) finds no violation on any page, at 1280 px;
 //   speed          every page's largest contentful paint is at most 2.5 s and its layout shift at most 0.1, at 390 px.
 // A check that fails is waived only by the owner in writing: a line `Readiness waiver: <check> — <reason>` in
@@ -21,6 +22,7 @@ import { launchLine } from "./fence-check.mjs";
 import { P, config } from "./lib.mjs";
 import { AXE_TAGS } from "./screens.mjs";
 import { readEnvFile } from "./supabase.mjs";
+import { packageManager } from "./package-manager.mjs";
 import { audit } from "../guards/deps.mjs";
 
 export const CHECKS = ["headers", "audit", "accessibility", "speed"];
@@ -129,12 +131,13 @@ function paymentsChosen() {
 function auditCheck() {
   const toolchain = config().stack?.toolchain || "node";
   if (toolchain !== "node" || !existsSync(P("package.json"))) return { na: true, note: `the audit covers Node first (PR-85); check this ${toolchain} project's dependencies by hand` };
-  if (!existsSync(P("pnpm-lock.yaml"))) return { findings: ["pnpm-lock.yaml is missing, and the audit reads it: run pnpm install"] };
+  const pm = packageManager();
+  if (!existsSync(P(pm.lockfile))) return { findings: [`${pm.lockfile} is missing, and the audit reads it: run ${pm.name} install`] };
   const report = audit();
-  if (report.error) return { findings: [`pnpm audit did not run (${report.error})`] };
+  if (report.error) return { findings: [`${report.label} did not run (${report.error})`] };
   return {
     findings: report.advisories.map((item) => `${item.name} — ${item.severity}: ${item.title || "an advisory"}${item.id ? ` (${item.id})` : ""}`),
-    note: `${report.advisories.length} high or critical`,
+    note: `${report.advisories.length} high or critical${report.waived.length > 0 ? `, ${report.waived.length} waived (guards.audit_waivers)` : ""}`,
   };
 }
 
@@ -144,7 +147,11 @@ async function serve(port, base) {
   const env = { ...process.env, ...readEnvFile(), PORT: String(port), HOST: "127.0.0.1", NITRO_PORT: String(port), NITRO_HOST: "127.0.0.1" };
   let server;
   if (preview) server = spawn(preview, { cwd: P(), env, stdio: "ignore", shell: true, detached: process.platform !== "win32" });
-  else if (existsSync(P(".next"))) server = spawn("pnpm", ["exec", "next", "start", "-p", String(port)], { cwd: P(), env, stdio: "ignore", shell: process.platform === "win32", detached: process.platform !== "win32" });
+  else if (existsSync(P(".next"))) {
+    // PR-112: with the project's own package manager.
+    const [cmd, ...args] = packageManager().exec("next", ["start", "-p", String(port)]);
+    server = spawn(cmd, args, { cwd: P(), env, stdio: "ignore", shell: process.platform === "win32", detached: process.platform !== "win32" });
+  }
   else return { error: "no local build to serve: devos.config.json names no stack.preview and there is no .next build" };
   const url = `http://127.0.0.1:${port}`;
   const stop = () => {
