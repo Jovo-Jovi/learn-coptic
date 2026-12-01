@@ -1,6 +1,6 @@
 {
   "$comment": "Written by devos install and devos upgrade. Never edit by hand.",
-  "engine_version": "1.14.0",
+  "engine_version": "1.14.1",
   "files": [
     {
       "path": ".claude/agents/design-inspector.md",
@@ -140,7 +140,7 @@
     },
     {
       "path": ".github/workflows/devos-intake.yml",
-      "sha256": "e653521a145e4614b5bacdab38dd56db9f33491ac3a6a1fbf3e55b8977054d96"
+      "sha256": "e45c8bcdb46aa528d93aaacff8bbfd5ef70e02c3446f80eb95d17a7b4cf40147"
     },
     {
       "path": ".github/workflows/devos-resume.yml",
