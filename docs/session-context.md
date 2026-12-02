@@ -19,7 +19,7 @@ Update it in the same commit as the work it describes.
 Learner النطق + gloss on prayer tap, word cards, search (`src/lib/pronounce.ts`).
 Greek letter rules use six endings ⲁⲥ ⲟⲥ ⲓⲥ ⲁⲛ ⲟⲛ ⲓⲛ (as os is an on in)
 plus `pronunciation.json` `spellList` for كي stems those endings miss.
-**Next:** T03 added the prayer-tokenizer, affix-peel, and Arabic-highlighting unit tests; the next task is T04; S17's GATE stays the developer's merge of G-Checks and is not ticked in this task.
+**Next:** T04 added `@playwright/test` and `@axe-core/playwright` and one end-to-end test of the core flow; the next task is T05; S17's GATE stays the developer's merge of G-Checks and is not ticked in this task; G-Tests is the developer's merge of this unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
 **Blocked on:** Coptic for All / agpeya.org grant note. Harvest Arabic
 unverified as dictionary. Most prayer tokens still unmarked (ADR-022).
 **Not started:** S10b (optional), S13c, S14, S15. S18 prayer blanks / grants.
