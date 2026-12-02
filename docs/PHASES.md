@@ -18,7 +18,7 @@ merge of that unit's acceptance pull request.
 | T01 | P01 | J4 | DEV_OS checks run on the code as it is | 3 | G-Checks | [x] | PASS a1 — docs/reviews/T01-a1.md |
 | T02 | P01 | J4 | Unit tests: Leitner boxes, Coptic text normalising and search | 2 | — | [x] | PASS a1 — docs/reviews/T02-a1.md |
 | T03 | P01 | J4 | Unit tests: prayer tokenizer, affix peel and Arabic highlighting | 2 | — | [x] | PASS a1 — docs/reviews/T03-a1.md |
-| T04 | P01 | J4 | Browser evidence tools and one end-to-end test of the core flow | 2 | G-Tests | [ ] | — |
+| T04 | P01 | J4 | Browser evidence tools and one end-to-end test of the core flow | 2 | G-Tests | [x] | PASS a1 — docs/reviews/T04-a1.md |
 | T05 | P02 | J8 | Refresh the prayer-gap inventory in docs/gaps.md | 1 | — | [ ] | — |
 | T06 | P02 | J8 | Grammar lessons: Level 2 lesson list and stepped lesson pages | 2 | — | [ ] | — |
 | T07 | P02 | J8 | Pronunciation lessons from pronunciation.json | 2 | G-Lessons | [ ] | — |
