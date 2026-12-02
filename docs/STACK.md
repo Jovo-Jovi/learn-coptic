@@ -18,6 +18,7 @@ decision (OD), never part of a feature task.
 | Search | Fuse.js over an index built at build time | `fuse.js` ^7.5.0 | S12 |
 | Scripts | `tsx` for the TypeScript scripts; `node-html-parser` for the legacy extractor | `tsx` ^4.23.13, `node-html-parser` ^9.0.2 | — |
 | Lint | ESLint 9 with `eslint-config-next` (core web vitals, TypeScript) | `eslint` ^9, `eslint-config-next` ^16.4.6 | — |
+| Browser evidence | Playwright and axe, both devDependencies | `@playwright/test` ^1.65.2, `@axe-core/playwright` ^4.14.1 | OD-08 §1 (T04); the runner's UI evidence (`docs/method/DESIGN_METHOD.md` §4) |
 | Fonts | served from the site itself: GNU FreeSerif and Athanasius Plain with `next/font/local` (files in `src/app/fonts/`); Cairo and Noto Sans Coptic with `next/font/google`, which downloads them at build time and self-hosts them | `src/app/fonts.ts` | `docs/security.md`; the build-time download is why a Google Fonts failure is retried (PR-24) |
 | Hosting | Vercel, connected to the GitHub repository | — | OD-04: every push to `main` deploys production |
 | Storage of learner state | the visitor's own browser, `localStorage` keys `learn-coptic:*` | — | OD-11 (ADR-002); `docs/BOUNDARY_MODEL.md` |
@@ -64,10 +65,10 @@ npm is the only package manager for the checks. The Node checks run `npm ci` and
 | lint | `npm run lint` | `npm run lint` | `eslint`, DEV_OS's method folders ignored (T01) |
 | test | `npm run test` | `npm run test` | `tsx --test "tests/**/*.test.ts"`: Node's own test runner (T01) |
 | build | `npm run build` | `npm run build` | `prebuild` runs the validator, then `next build` |
+| e2e | `npm run e2e` | `npm run e2e` | Playwright, `next start` of the production build (T04) |
 
 Also: `npm run validate` (the data validator alone), `npm run dev` (local server), `npx tsx scripts/report-gaps.mts`
-(rewrites `docs/gaps.md`, never touches `src/data/json/`). T04 adds an `e2e` script (Playwright), DEV_OS's optional
-check.
+(rewrites `docs/gaps.md`, never touches `src/data/json/`). The `e2e` row is DEV_OS's optional check.
 
 ## 5. How to test
 
@@ -78,8 +79,9 @@ check.
   `src/data/json/`.
 - **The validator is a test of the data.** It checks the shape, the cross-references and eight grammar-parse
   fixtures, and stops the build when they fail. It is not replaced by unit tests.
-- **Browser tests** (T04 onward) use `@playwright/test` against the production build, with `@axe-core/playwright`
-  for accessibility. The runner captures every screen a fence names (`docs/method/DESIGN_METHOD.md` §4).
+- **Browser tests** are `npm run e2e`. `playwright.config.ts` runs them against `next start` of the production build.
+  The spec is `e2e/core-flow.spec.ts`, using `@playwright/test` and `@axe-core/playwright`. The runner's captures are
+  separate (`docs/method/DESIGN_METHOD.md` §4).
 - Every Done-when item a task claims is proved by a test or a command whose output is in its report (PR-22).
 
 ## 6. The project's rules (carried from `docs/before-adopt/cursor-rules/00-project.mdc` and `docs/rules.md`)
