@@ -1,13 +1,14 @@
 # Stack — learn-coptic
 
-The stack the project uses today, in one page. It is not a new stack: every version below is the one `package.json`
-pins on `main` at adoption (`9f6ae1b`). A change of stack is a decision (OD), never part of a feature task.
+The stack the project uses today, in one page. It is not a new stack: the baseline is what `package.json` pinned
+on `main` at adoption (`9f6ae1b`). T01 (OD-34) moved some dependencies inside the same major. A change of stack is a
+decision (OD), never part of a feature task.
 
 ## 1. What it is built with
 
 | Layer | Choice | Version (package.json) | Why it is here |
 |---|---|---|---|
-| Framework | Next.js, App Router, statically generated pages | `next` 16.3.3 | the whole site; `AGENTS.md`: its APIs differ from older Next.js, read `node_modules/next/dist/docs/` first |
+| Framework | Next.js, App Router, statically generated pages | `next` ^16.4.6 | the whole site; `AGENTS.md`: its APIs differ from older Next.js, read `node_modules/next/dist/docs/` first |
 | UI | React | `react`, `react-dom` 19.2.8 | — |
 | Language | TypeScript, `strict` | `typescript` ^5 | — |
 | Styling | Tailwind CSS 4 over the tokens in `src/app/globals.css` | `tailwindcss` ^4, `@tailwindcss/postcss` ^4 | `docs/DESIGN_SYSTEM.md` |
@@ -16,7 +17,7 @@ pins on `main` at adoption (`9f6ae1b`). A change of stack is a decision (OD), ne
 | Data checks | Zod schema of every JSON file | `zod` ^4.5.4 | OD-13 (ADR-004) |
 | Search | Fuse.js over an index built at build time | `fuse.js` ^7.5.0 | S12 |
 | Scripts | `tsx` for the TypeScript scripts; `node-html-parser` for the legacy extractor | `tsx` ^4.23.13, `node-html-parser` ^9.0.2 | — |
-| Lint | ESLint 9 with `eslint-config-next` (core web vitals, TypeScript) | `eslint` ^9, `eslint-config-next` 16.3.3 | — |
+| Lint | ESLint 9 with `eslint-config-next` (core web vitals, TypeScript) | `eslint` ^9, `eslint-config-next` ^16.4.6 | — |
 | Fonts | served from the site itself: GNU FreeSerif and Athanasius Plain with `next/font/local` (files in `src/app/fonts/`); Cairo and Noto Sans Coptic with `next/font/google`, which downloads them at build time and self-hosts them | `src/app/fonts.ts` | `docs/security.md`; the build-time download is why a Google Fonts failure is retried (PR-24) |
 | Hosting | Vercel, connected to the GitHub repository | — | OD-04: every push to `main` deploys production |
 | Storage of learner state | the visitor's own browser, `localStorage` keys `learn-coptic:*` | — | OD-11 (ADR-002); `docs/BOUNDARY_MODEL.md` |
@@ -24,16 +25,13 @@ pins on `main` at adoption (`9f6ae1b`). A change of stack is a decision (OD), ne
 There is no backend, no database, no sign-in, no route handler, no payment and no analytics. DEV_OS's backend,
 storage and Firebase modules are not used (`devos/answers.json` `modules` are all `none`).
 
-## 2. Package managers: npm for the project, pnpm for DEV_OS's checks (OD-05)
+## 2. Package manager: npm only (OD-34)
 
-- **npm is the project's package manager.** The developer runs `npm install`, `npm run dev`, `npm run validate` and
-  `npm run build` as `README.md` says, and Vercel builds production with npm from `package-lock.json`.
-- **DEV_OS's checks run the same `package.json` scripts with pnpm**, from `pnpm-lock.yaml`, which T01 generates from
-  `package-lock.json` with `pnpm import`. The engine runs every Node project this way.
-- **Both lockfiles describe the same versions.** A task that adds, removes or upgrades a package changes
-  `package.json` with npm (`npm install <pkg>@<version>`), then regenerates the pnpm lockfile with `pnpm import`, and
-  names both lockfiles' changes in its report. A task never edits a lockfile by hand.
-- `"prebuild": "npm run validate"` stays as it is: the validator runs inside every build, with either manager.
+- **npm is the only package manager** for the developer, the checks and the Vercel production build.
+- **The only lockfile is `package-lock.json`.**
+- **A dependency change is made with npm.** There is no second lockfile to regenerate. A task never edits a lockfile
+  by hand.
+- `"prebuild": "npm run validate"` stays as it is: the validator runs inside every build.
 
 ## 3. Folder layout
 
@@ -57,15 +55,15 @@ are; a task moves one only when its fence says so.
 
 ## 4. Commands
 
-The five checks DEV_OS runs (`devos.config.json` `stack.commands`), and the developer's own equivalents:
+npm is the only package manager for the checks. The Node checks run `npm ci` and `npm run <script>` (OD-34). `stack.commands` still names pnpm, and this task does not change that file. Each check's two command cells are the same npm command.
 
 | Check | DEV_OS runs | The developer runs | What it does |
 |---|---|---|---|
-| install | `pnpm install --frozen-lockfile` | `npm ci` | installs exactly the locked versions |
-| typecheck | `pnpm run typecheck` | `npm run typecheck` | `next typegen && tsc --noEmit` (T01): generates the route types, then checks every TypeScript file |
-| lint | `pnpm run lint` | `npm run lint` | `eslint`, DEV_OS's method folders ignored (T01) |
-| test | `pnpm run test` | `npm test` | `tsx --test "tests/**/*.test.ts"`: Node's own test runner (T01) |
-| build | `pnpm run build` | `npm run build` | `prebuild` runs the validator, then `next build` |
+| install | `npm ci` | `npm ci` | installs exactly the locked versions |
+| typecheck | `npm run typecheck` | `npm run typecheck` | `next typegen && tsc --noEmit` (T01): generates the route types, then checks every TypeScript file |
+| lint | `npm run lint` | `npm run lint` | `eslint`, DEV_OS's method folders ignored (T01) |
+| test | `npm run test` | `npm run test` | `tsx --test "tests/**/*.test.ts"`: Node's own test runner (T01) |
+| build | `npm run build` | `npm run build` | `prebuild` runs the validator, then `next build` |
 
 Also: `npm run validate` (the data validator alone), `npm run dev` (local server), `npx tsx scripts/report-gaps.mts`
 (rewrites `docs/gaps.md`, never touches `src/data/json/`). T04 adds an `e2e` script (Playwright), DEV_OS's optional

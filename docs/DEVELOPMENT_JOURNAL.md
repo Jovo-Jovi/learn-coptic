@@ -11,3 +11,7 @@ carried the project's 23 ADRs into `docs/DECISIONS.md` as OD-10 to OD-32 and its
 (the originals stay in `docs/before-adopt/`), declared the three browser-storage and form zones the code already has
 in `docs/BOUNDARY_MODEL.md`, and planned the open work as T01–T12 in `docs/PHASES.md`. Nothing in the product changed.
 Fence T01 makes DEV_OS's checks run on the code as it is.
+
+## 2026-12-01 — T01 carried out OD-34
+
+T01 carried out OD-34 (the five required checks run with npm; dependencies moved only inside their current majors; no `pnpm-lock.yaml`). The developer's merge of G-Checks records S17. No Vercel setting is required. The next product task is T02. `ci` on `main` stays red until that merge.
