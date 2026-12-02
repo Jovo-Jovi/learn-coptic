@@ -1,3 +1,10 @@
+## 2026-12-02 · T03 · prayer tokenizer, affix peel, and Arabic highlighting tests
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `tests/prayer-tokenize.test.ts`, `tests/coptic-affix.test.ts`, and
+  `tests/arabic-highlight.test.ts`. T04 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task.
+
 ## 2026-12-02 · T02 · Leitner, Coptic normalising, and search tests
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - Added `tests/leitner.test.ts`, `tests/coptic-text.test.ts`, and
