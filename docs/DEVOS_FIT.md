@@ -42,7 +42,7 @@ the adoption. Inputs read: `.devos/adopt/brief.md` and `brief.json` (the authori
 | Media generation | **Omit** | `modules.media` is `none`; art and recordings are content the developer supplies with their licence |
 | UI evidence (Playwright, axe) | **Adapt** | added by T04, not T01: T01 fixes only what stops a check from running |
 | Feature modules (`structure.modules`) | **Adapt** | `src/data` is declared with its public entries; the flat `src/lib` and `src/components` stay as the baseline; new areas go in `src/features/<name>/` |
-| Package manager | **Adapt** (OD-05) | the engine checks with pnpm; the project keeps npm; two lockfiles of the same versions |
+| Package manager | **Adapt** (OD-34) | npm only; one `package-lock.json` |
 | CI | **Adapt** (OD-08) | DEV_OS's task checks (`devos/checks`) and `ci` on `main`; no workflow on hand-opened pull requests |
 | Content gate | **Include** (OD-07) | the developer's rule that data changes are a human decision |
 
@@ -65,8 +65,7 @@ the adoption. Inputs read: `.devos/adopt/brief.md` and `brief.json` (the authori
 ## 5. Stack fit
 
 - The Next.js 16 stack is the method's reference stack, so every guard reads it (`guards.source_roots` `src`).
-- **The engine runs Node projects with pnpm**; this project uses npm. T01 bridges it (OD-05) without changing the
-  deploy, once the developer sets two Vercel settings.
+- npm is the only package manager (OD-34). The Vercel overrides of OD-05 §3 are not required.
 - **The engine wants five scripts**; the project has `lint` and `build`. T01 adds `typecheck`
   (`next typegen && tsc --noEmit`: the routes use the generated `PageProps`/`LayoutProps` helpers) and `test` (Node's
   test runner through `tsx`, no new dependency).
@@ -86,7 +85,7 @@ the adoption. Inputs read: `.devos/adopt/brief.md` and `brief.json` (the authori
   `PHASES`, `SESSION_CONTEXT`, `DEVELOPMENT_JOURNAL`, `OPEN_QUESTIONS`, this file. Not needed: `DATA_MODEL`,
   `PROTECTION_MODEL`, `ADMIN_SPEC` (no dashboard), `CUTOVER_RUNBOOK` (already live; the deploy is not moved).
 - **Guards that bite here:** `secrets`, `phases`, `naming` (GLOSSARY §3), `design`, `i18n`, `boundary` (the zones),
-  `literals`, `imports` (the `data` module), `scope`, `deps` (with `pnpm audit`), `fences`, `design-spec`. N/A:
+  `literals`, `imports` (the `data` module), `scope`, `deps` (with the npm advisory check), `fences`, `design-spec`. N/A:
   `data`, `services`, `media`. `naming`, `design`, `i18n`, `literals` and `imports` start from the baseline
   (PR-68); `secrets` and `boundary` never do.
 
@@ -148,17 +147,13 @@ option until the developer answers.
 
 ## 11. Assumptions
 
-1. Vercel picks pnpm over npm when both lockfiles exist; the Install and Build Command overrides of OD-05 §3 keep
-   production on npm. (Not verified in this run.)
+1. There is no second lockfile, so those Vercel overrides are not required.
 2. `next typegen` exists in Next.js 16.3 and generates the route types `tsc` needs; T01 tells the builder to use the
    documented command if it differs.
 3. Node 22's test runner expands the glob in `tsx --test "tests/**/*.test.ts"`.
-4. `pnpm import` reproduces `package-lock.json`'s versions, and pnpm's layout builds the project as npm's does; T01
-   HALTs and reports if not.
-5. The existing code passes `tsc --noEmit` and `eslint` with DEV_OS's folders ignored (the Vercel build type-checks
-   it today); T01 HALTs and reports any finding in product code rather than editing it.
-6. `pnpm audit` finds no high or critical advisory in the current dependencies; if it does, T01 HALTs and the
-   developer decides.
+4. There is no `pnpm import`.
+5. T01 edits the components the lint report names, and it does not edit `src/data` or `src/lib` to clear a finding.
+6. T01 moved dependencies only inside their current majors and stopped if a high or critical vulnerability remained.
 7. The builder id in T01 (`default`) is a placeholder: the developer's agents are chosen at `devos adopt` (PR-99), and
    the runner uses the pool's default builder for an id it does not know.
 8. The learners are mostly in Egypt (§4).
