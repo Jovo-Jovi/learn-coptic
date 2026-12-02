@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T02 added the Leitner, Coptic-normalising, and search unit tests. The next task is T03. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task.
+T03 added the prayer-tokenizer, affix-peel, and Arabic-highlighting unit tests; the next task is T04; S17's GATE stays the developer's merge of G-Checks and is not ticked in this task.
