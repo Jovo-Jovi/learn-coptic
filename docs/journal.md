@@ -1,3 +1,10 @@
+## 2026-12-02 · T02 · Leitner, Coptic normalising, and search tests
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `tests/leitner.test.ts`, `tests/coptic-text.test.ts`, and
+  `tests/search-core.test.ts`. T03 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task.
+
 ## 2026-12-01 · T01 · checks with npm
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - T01 carried out OD-34. `next` and `eslint-config-next` stayed on major 16
