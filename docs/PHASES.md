@@ -16,7 +16,7 @@ merge of that unit's acceptance pull request.
 | Task | Phase | Station | Name | Risk | Gate | Done | Verdict |
 |---|---|---|---|---|---|---|---|
 | T01 | P01 | J4 | DEV_OS checks run on the code as it is | 3 | G-Checks | [x] | PASS a1 — docs/reviews/T01-a1.md |
-| T02 | P01 | J4 | Unit tests: Leitner boxes, Coptic text normalising and search | 2 | — | [ ] | — |
+| T02 | P01 | J4 | Unit tests: Leitner boxes, Coptic text normalising and search | 2 | — | [x] | PASS a1 — docs/reviews/T02-a1.md |
 | T03 | P01 | J4 | Unit tests: prayer tokenizer, affix peel and Arabic highlighting | 2 | — | [ ] | — |
 | T04 | P01 | J4 | Browser evidence tools and one end-to-end test of the core flow | 2 | G-Tests | [ ] | — |
 | T05 | P02 | J8 | Refresh the prayer-gap inventory in docs/gaps.md | 1 | — | [ ] | — |
