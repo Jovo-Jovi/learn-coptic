@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BookOpen, Smartphone, Volume2 } from "lucide-react";
 import { GroupCard } from "@/components/GroupCard";
 import { HeroGlyphs } from "@/components/HeroGlyphs";
+import { grammarLevel } from "@/features/lessons";
 import { letterLessonTitle } from "@/lib/curriculum";
 import { GROUP_IDS, getLetterById, lettersInGroup } from "@/lib/letters";
 import { cn } from "@/lib/utils";
@@ -23,6 +24,7 @@ const WHAT_YOU_GET = [
 ] as const;
 
 export default function Home() {
+  const levelTitle = grammarLevel().title.ar;
   const heroLetters = HERO_LETTER_IDS.map((id) => getLetterById(id)).filter(
     (letter): letter is NonNullable<typeof letter> => letter != null,
   );
@@ -60,12 +62,18 @@ export default function Home() {
               دور على كلمة بالعربي
             </Link>
           </p>
-          <p className="mt-4">
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-3">
             <Link
               href="/prayers"
               className="text-sm text-text-dim underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
             >
               صلوات: الربانية، الشكر، المزمور الخمسون
+            </Link>
+            <Link
+              href="/lessons"
+              className="text-sm text-text-dim underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
+            >
+              {levelTitle}
             </Link>
           </p>
           <p className="mt-4">
