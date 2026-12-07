@@ -252,7 +252,7 @@ KELLIA English into `meaning.ar`.
       (ⲙⲁⲣⲉ-, ⲁ- + subject, ⲛ̀ϫⲉ, ⲙ̀ⲙⲟ-, ⲉϫⲉⲛ)
 - [ ] No merge of KELLIA, Coptic Compass, coptic-words, copticmt, or copticlingo
       `copticsite.json` without a written grant
-- [ ] Refresh `docs/gaps.md` with `npx tsx scripts/report-gaps.mts` after
+- [x] Refresh `docs/gaps.md` with `npx tsx scripts/report-gaps.mts` after
       any parse or dictionary change
 
 ---

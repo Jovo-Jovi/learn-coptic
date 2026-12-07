@@ -1,3 +1,11 @@
+## 2026-12-07 · T05 · prayer-gap inventory refresh
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Ran `npx tsx scripts/report-gaps.mts`. Unique unmarked forms: 117.
+  Occurrences: 129. T06 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task. G-Tests is the developer's merge of the T04 unit and is not
+  ticked in `IMPLEMENTATION_PLAN.md`.
+
 ## 2026-12-02 · T04 · browser evidence tools and the core-flow test
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - Added `@playwright/test` and `@axe-core/playwright`, and
