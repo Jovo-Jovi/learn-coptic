@@ -27,3 +27,7 @@ T03 added the prayer-tokenizer, affix-peel, and Arabic-highlighting unit tests i
 ## 2026-12-02 — T04 browser evidence
 
 T04 added `@playwright/test` and `@axe-core/playwright` and one end-to-end test of the core flow in `e2e/core-flow.spec.ts`. The next task is T05. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task. G-Tests is the developer's merge of this unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
+
+## 2026-12-07 — T05 prayer-gap inventory
+
+T05 regenerated the prayer-gap inventory in `docs/gaps.md` from the committed JSON with `npx tsx scripts/report-gaps.mts` (117 unique unmarked forms, 129 occurrences). The next task is T06. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task. G-Tests is the developer's merge of the T04 unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
