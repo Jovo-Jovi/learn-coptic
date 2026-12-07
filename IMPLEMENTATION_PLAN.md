@@ -201,10 +201,10 @@ Partial coverage. 8,635 illustrated words is not a goal.
 Owner notes 10/10 are in `grammar-rules.json`. Each point’s sections are
 the lesson steps. Pronunciation extras are in `pronunciation.json` plus
 letter `rules[]`.
-- [ ] Stepped grammar lessons from `grammar-rules.json` (JSON-first; MDX
+- [x] Stepped grammar lessons from `grammar-rules.json` (JSON-first; MDX
       only if a lesson needs prose the JSON cannot hold)
-- [ ] `<LetterChip/>` and `<WordCard/>` usable inline
-- [ ] Level 2 lesson list rendered; prerequisites enforced in the UI
+- [x] `<LetterChip/>` and `<WordCard/>` usable inline
+- [x] Level 2 lesson list rendered; prerequisites enforced in the UI
 - [ ] Pronunciation lessons from `pronunciation.json` (two systems,
       diphthongs, jinkim, pitfalls, drills)
 - [ ] No schema change required — if one seems necessary, stop and ask

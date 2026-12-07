@@ -26,8 +26,9 @@ function emitTheme(): void {
   for (const listener of themeListeners) listener();
 }
 
-export function ThemeToggle() {
-  const mode = useSyncExternalStore(subscribeTheme, readMode, serverMode);
+export function ThemeToggle({ mode: modeProp }: { mode?: Mode } = {}) {
+  const stored = useSyncExternalStore(subscribeTheme, readMode, serverMode);
+  const mode = modeProp ?? stored;
 
   function toggle() {
     const next: Mode = readMode() === "dark" ? "light" : "dark";
@@ -43,14 +44,14 @@ export function ThemeToggle() {
   }
 
   const label = mode === "dark" ? "فاتح" : "داكن";
-  const aria = mode === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن";
+  const aria = mode === "dark" ? "التبديل إلى فاتح" : "التبديل إلى داكن";
 
   return (
     <button
       type="button"
       onClick={toggle}
       aria-label={aria}
-      className="min-h-11 rounded-full px-3 text-sm text-text focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
+      className="min-h-11 min-w-14 rounded-full px-3 text-sm text-text focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
     >
       {label}
     </button>

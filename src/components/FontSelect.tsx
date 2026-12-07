@@ -1,11 +1,17 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useId, useSyncExternalStore } from "react";
 import {
   COPTIC_FONT_KEY,
   isCopticFace,
   type CopticFace,
 } from "@/lib/theme";
+
+const FACES: readonly { value: CopticFace; label: string }[] = [
+  { value: "serif", label: "سيريف" },
+  { value: "sans", label: "سانس" },
+  { value: "athanasius", label: "أثناسيوس" },
+];
 
 function readFace(): CopticFace {
   const value = document.documentElement.getAttribute("data-coptic-font");
@@ -31,6 +37,8 @@ function emitFont(): void {
 
 export function FontSelect() {
   const face = useSyncExternalStore(subscribeFont, readFace, serverFace);
+  const nameId = useId();
+  const visible = FACES.find((row) => row.value === face)?.label ?? "سيريف";
 
   function onChange(next: CopticFace) {
     document.documentElement.setAttribute("data-coptic-font", next);
@@ -44,8 +52,11 @@ export function FontSelect() {
 
   return (
     <label className="flex min-h-11 items-center">
-      <span className="sr-only">خط الحروف القبطية</span>
+      <span id={nameId} className="sr-only">
+        خط الحروف القبطية، {visible}
+      </span>
       <select
+        aria-labelledby={nameId}
         value={face}
         onChange={(event) => {
           const value = event.target.value;
@@ -53,9 +64,11 @@ export function FontSelect() {
         }}
         className="min-h-11 w-[8.5rem] rounded-full border border-hairline bg-surface-2 px-3 text-sm text-text focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
       >
-        <option value="serif">سيريف</option>
-        <option value="sans">سانس</option>
-        <option value="athanasius">أثناسيوس</option>
+        {FACES.map((row) => (
+          <option key={row.value} value={row.value}>
+            {row.label}
+          </option>
+        ))}
       </select>
     </label>
   );

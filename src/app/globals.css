@@ -293,6 +293,11 @@ html[data-coptic-font="sans"] {
   --font-coptic-stack: var(--font-noto-coptic), var(--font-free-serif), sans-serif;
 }
 
+/* Default face only. Noto's Latin file was widening an inline run after first paint. */
+:root {
+  --font-coptic-stack: var(--font-free-serif), serif;
+}
+
 /* Manuscript: mapped TTF paints athanasiusKey. Unicode stays for AT/copy. */
 .coptic-paint {
   display: inline-block;

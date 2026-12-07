@@ -1,6 +1,6 @@
 # Boundary model — learn-coptic
 
-<!-- devos:boundary {"profile":"A","zones":[{"name":"learner-progress","src":["src/lib/leitner.ts"],"urls":[],"personal_data":false},{"name":"preferences","src":["src/lib/theme.ts","src/components/ThemeToggle.tsx","src/components/FontSelect.tsx"],"urls":["/","/index","/_not-found","/about","/alphabet","/group","/letter","/vocabulary","/search","/practice","/quiz","/prayers"],"personal_data":false},{"name":"search","src":["src/components/WordSearch.tsx"],"urls":["/search"],"personal_data":false}]} -->
+<!-- devos:boundary {"profile":"A","zones":[{"name":"learner-progress","src":["src/lib/leitner.ts"],"urls":[],"personal_data":false},{"name":"preferences","src":["src/lib/theme.ts","src/components/ThemeToggle.tsx","src/components/FontSelect.tsx"],"urls":["/","/index","/_not-found","/about","/alphabet","/group","/letter","/vocabulary","/search","/practice","/quiz","/prayers","/lessons"],"personal_data":false},{"name":"search","src":["src/components/WordSearch.tsx"],"urls":["/search"],"personal_data":false}]} -->
 
 ## 1. Profile and gate
 

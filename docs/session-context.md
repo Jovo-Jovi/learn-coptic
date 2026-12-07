@@ -19,10 +19,10 @@ Update it in the same commit as the work it describes.
 Learner النطق + gloss on prayer tap, word cards, search (`src/lib/pronounce.ts`).
 Greek letter rules use six endings ⲁⲥ ⲟⲥ ⲓⲥ ⲁⲛ ⲟⲛ ⲓⲛ (as os is an on in)
 plus `pronunciation.json` `spellList` for كي stems those endings miss.
-**Next:** T05 regenerated the prayer-gap inventory in `docs/gaps.md` from the committed JSON; the next task is T06; S17's GATE stays the developer's merge of G-Checks and is not ticked in this task; G-Tests is the developer's merge of the T04 unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
+**Next:** T06 added the Level 2 grammar list at `/lessons` and stepped pages from the committed grammar points; the next task is T07; S17's GATE stays the developer's merge of G-Checks and is not ticked; G-Tests is the developer's merge of the T04 unit and is not ticked; G-Lessons is T07 and is not ticked.
 **Blocked on:** Coptic for All / agpeya.org grant note. Harvest Arabic
 unverified as dictionary. Most prayer tokens still unmarked (ADR-022).
-**Not started:** S10b (optional), S13c, S14, S15. S18 prayer blanks / grants.
+**Not started:** S10b (optional), S13c, S14. The pronunciation lessons remain T07. S18 prayer blanks / grants.
 
 ## Open decisions
 
@@ -58,7 +58,8 @@ unverified as dictionary. Most prayer tokens still unmarked (ADR-022).
 - Routes: previous plus **`/quiz`**. Leitner key `learn-coptic:leitner`.
 - Production: https://learn-coptic.vercel.app.
 - GitHub `README.md` lists live learner features (audio, search, quiz,
-  prayers, dictionary). S13c / S14 / S15 stay in Next, not as shipped.
+  prayers, dictionary, Level 2 grammar). S13c / S14 stay in Next, not as shipped.
+  The pronunciation lessons remain T07.
 
 ## Notes
 
