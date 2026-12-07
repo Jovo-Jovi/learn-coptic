@@ -15,3 +15,15 @@ Fence T01 makes DEV_OS's checks run on the code as it is.
 ## 2026-12-01 — T01 carried out OD-34
 
 T01 carried out OD-34 (the five required checks run with npm; dependencies moved only inside their current majors; no `pnpm-lock.yaml`). The developer's merge of G-Checks records S17. No Vercel setting is required. The next product task is T02. `ci` on `main` stays red until that merge.
+
+## 2026-12-02 — T02 unit tests
+
+T02 added the Leitner, Coptic-normalising, and search unit tests in `tests/leitner.test.ts`, `tests/coptic-text.test.ts`, and `tests/search-core.test.ts`. The next task is T03. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task.
+
+## 2026-12-02 — T03 unit tests
+
+T03 added the prayer-tokenizer, affix-peel, and Arabic-highlighting unit tests in `tests/prayer-tokenize.test.ts`, `tests/coptic-affix.test.ts`, and `tests/arabic-highlight.test.ts`. The next task is T04. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task.
+
+## 2026-12-02 — T04 browser evidence
+
+T04 added `@playwright/test` and `@axe-core/playwright` and one end-to-end test of the core flow in `e2e/core-flow.spec.ts`. The next task is T05. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task. G-Tests is the developer's merge of this unit and is not ticked in `IMPLEMENTATION_PLAN.md`.

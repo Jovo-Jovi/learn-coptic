@@ -1,3 +1,25 @@
+## 2026-12-02 · T04 · browser evidence tools and the core-flow test
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `@playwright/test` and `@axe-core/playwright`, and
+  `e2e/core-flow.spec.ts`. T05 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task. G-Tests is the developer's merge of this unit and is not
+  ticked in `IMPLEMENTATION_PLAN.md`.
+
+## 2026-12-02 · T03 · prayer tokenizer, affix peel, and Arabic highlighting tests
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `tests/prayer-tokenize.test.ts`, `tests/coptic-affix.test.ts`, and
+  `tests/arabic-highlight.test.ts`. T04 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task.
+
+## 2026-12-02 · T02 · Leitner, Coptic normalising, and search tests
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `tests/leitner.test.ts`, `tests/coptic-text.test.ts`, and
+  `tests/search-core.test.ts`. T03 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task.
+
 ## 2026-12-01 · T01 · checks with npm
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - T01 carried out OD-34. `next` and `eslint-config-next` stayed on major 16
