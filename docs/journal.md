@@ -1,3 +1,11 @@
+## 2026-12-07 · T06 · Level 2 grammar lessons
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `/lessons` and `/lessons/[id]` from the committed grammar points.
+  T07 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked
+  in this task. G-Tests is the developer's merge of the T04 unit and is not
+  ticked in `IMPLEMENTATION_PLAN.md`. G-Lessons is T07 and is not ticked.
+
 ## 2026-12-07 · T05 · prayer-gap inventory refresh
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - Ran `npx tsx scripts/report-gaps.mts`. Unique unmarked forms: 117.

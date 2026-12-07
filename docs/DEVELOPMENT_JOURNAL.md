@@ -31,3 +31,7 @@ T04 added `@playwright/test` and `@axe-core/playwright` and one end-to-end test 
 ## 2026-12-07 — T05 prayer-gap inventory
 
 T05 regenerated the prayer-gap inventory in `docs/gaps.md` from the committed JSON with `npx tsx scripts/report-gaps.mts` (117 unique unmarked forms, 129 occurrences). The next task is T06. S17's GATE stays the developer's merge of G-Checks and is not ticked in this task. G-Tests is the developer's merge of the T04 unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
+
+## 2026-12-07 — T06 grammar lessons
+
+T06 added the Level 2 grammar list at `/lessons` and stepped pages from the committed grammar points. The next task is T07. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests is the developer's merge of the T04 unit and is not ticked. G-Lessons is T07 and is not ticked.

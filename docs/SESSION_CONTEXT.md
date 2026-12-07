@@ -2,7 +2,7 @@
 
 DEV_OS's state file (handbook §5.5). The project's own `docs/session-context.md` is kept and updated beside it (OD-06).
 
-**Phase:** P01 — Checks and tests. **Stage:** production (https://learn-coptic.vercel.app).
+**Phase:** P02 — Lessons. **Stage:** production (https://learn-coptic.vercel.app).
 
 ## Done
 
@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T05 regenerated the prayer-gap inventory in `docs/gaps.md` from the committed JSON; the next task is T06; S17's GATE stays the developer's merge of G-Checks and is not ticked in this task; G-Tests is the developer's merge of the T04 unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
+T06 added the Level 2 grammar list at `/lessons` and stepped pages from the committed grammar points; the next task is T07; S17's GATE stays the developer's merge of G-Checks and is not ticked; G-Tests is the developer's merge of the T04 unit and is not ticked; G-Lessons is T07 and is not ticked.
