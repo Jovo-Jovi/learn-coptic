@@ -145,16 +145,68 @@ test("inlineWord refuses a drill, a harvest-only row, an unpublished row, audio,
 test("LetterChip links a stored letter and renders nothing for an unknown id", () => {
   const alpha = alphaLetter();
   const html = renderToStaticMarkup(createElement(LetterChip, { id: alpha.id }));
+  // Break: an aria-label of only name.ar replaces the painted lowercase glyph
+  // (axe label-content-name-mismatch). name.ar must stay in that same name.
+  const name = linkAccessibleName(html);
 
   assert.ok(html.includes(`href="/letter/${alpha.id}"`));
   assert.ok(html.includes(`data-group="${alpha.group}"`));
-  assert.ok(html.includes(`aria-label="${alpha.name.ar}"`));
+  assert.ok(name.includes(alpha.unicode.lower), "accessible name omits the lowercase glyph");
+  assert.ok(name.includes(alpha.name.ar), "accessible name omits name.ar");
   assert.ok(html.includes(alpha.unicode.lower));
   assert.equal(html.includes(alpha.unicode.upper), false);
   assert.ok(html.includes("min-h-11"));
   assert.ok(html.includes("min-w-11"));
   assert.equal(renderToStaticMarkup(createElement(LetterChip, { id: "no-such-letter" })), "");
 });
+
+/** An aria-label replaces the link contents. Text inside aria-hidden is not part of the name. */
+function linkAccessibleName(html: string): string {
+  const open = html.match(/<a\b([^>]*)>/);
+  if (!open) return "";
+  const labelled = (open[1] ?? "").match(/\baria-label="([^"]*)"/);
+  if (labelled?.[1] !== undefined) return decodeHtml(labelled[1]);
+
+  const start = html.indexOf(open[0]) + open[0].length;
+  const end = html.lastIndexOf("</a>");
+  const inner = end > start ? html.slice(start, end) : "";
+  return decodeHtml(textOutsideHidden(inner)).replace(/\s+/g, " ").trim();
+}
+
+function textOutsideHidden(html: string): string {
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    if (html.startsWith("<", i)) {
+      const close = html.indexOf(">", i);
+      if (close === -1) break;
+      const tag = html.slice(i, close + 1);
+      const name = /^<([a-zA-Z0-9]+)/.exec(tag)?.[1];
+      const hidden = name !== undefined && /\baria-hidden="true"/.test(tag);
+      if (hidden && name) {
+        const endTag = `</${name}>`;
+        const end = html.indexOf(endTag, close + 1);
+        i = end === -1 ? html.length : end + endTag.length;
+        continue;
+      }
+      i = close + 1;
+      continue;
+    }
+    const next = html.indexOf("<", i);
+    out += html.slice(i, next === -1 ? html.length : next);
+    i = next === -1 ? html.length : next;
+  }
+  return out;
+}
+
+function decodeHtml(value: string): string {
+  return value
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
 
 function word(over: Partial<FixtureWord> = {}): FixtureWord {
   const { lower } = alphaUnicode();

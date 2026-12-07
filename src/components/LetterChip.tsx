@@ -14,7 +14,6 @@ export function LetterChip({ id }: { id: string }) {
     <Link
       href={`/letter/${letter.id}`}
       data-group={letter.group}
-      aria-label={letter.name.ar}
       className={cn(
         "chip-fill inline-flex min-h-11 min-w-11 shrink-0 touch-manipulation items-center justify-center rounded-full px-2 no-underline",
         "hover:opacity-90 active:opacity-80",
@@ -26,6 +25,7 @@ export function LetterChip({ id }: { id: string }) {
         mapped={letter.athanasiusKey?.lower ?? null}
         className="text-xl leading-none"
       />
+      <span className="sr-only">{` ${letter.name.ar}`}</span>
     </Link>
   );
 }
