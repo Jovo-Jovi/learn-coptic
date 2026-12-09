@@ -99,9 +99,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+          package-manager-cache: false # PR-94 (N3): no dependency cache, PR-117
 
       # PR-93: each tool at the exact version main's devos.config.json pins (scripts/devos/pins.mjs); Cursor's agent
       # package by its version and the SHA-256 checked before it is unpacked.
@@ -133,7 +134,7 @@ jobs:
 
       - name: Go (Go stacks, PR-48)
         if: steps.tc.outputs.toolchain == 'go'
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
           # PR-94: no cache: a cache one run saves, another restores (N3).
@@ -167,7 +168,8 @@ jobs:
           else
             git checkout -b "$BR" "$MAIN_SHA"
           fi
-          test -f "docs/fences/$TASK.md" || { echo "::error::docs/fences/$TASK.md does not exist: the reviewer has not issued this fence"; exit 1; }
+          # PR-120: running again never writes it; the reviewer does, on `/devos fence`.
+          test -f "docs/fences/$TASK.md" || { echo "::error::docs/fences/$TASK.md does not exist: no reviewer has written it. Comment /devos fence on the pull request of the task before $TASK (open or merged): the project's reviewer agent writes it (PR-120)."; exit 1; }
           mkdir -p .devos/logs
           cp devos/ci/mcp.ci.json .cursor/mcp.json
           if [ -f package.json ]; then
@@ -452,6 +454,13 @@ jobs:
             echo "readiness: N/A ($TASK has no - Launch: line)"
           fi
 
+      - name: Regression proof (PR-118)
+        # A bug fix's fence names its test on a `- Regression:` line: it must pass on the fixed tree and fail on the base
+        # with only the test added, the required check regression. Both runs are in temporary worktrees; this tree is
+        # never changed, and a snapshot before and after proves it. Last of the steps that run the project's code.
+        if: steps.bs.outputs.state == 'ok' && hashFiles(format('docs/fences/{0}.md', env.TASK)) != ''
+        run: node scripts/devos/regression.mjs --task "$TASK"
+
       - name: Evidence pack (PR-22)
         if: steps.bs.outputs.state == 'ok'
         run: |
@@ -484,7 +493,7 @@ jobs:
           echo "packed=true" >> "$GITHUB_OUTPUT"
       - name: Keep the work job's output
         if: always() && steps.pack.outcome == 'success'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: devos-${{ inputs.task }}-a${{ inputs.attempt }}-work
           path: ${{ runner.temp }}/devos-out/
@@ -496,7 +505,7 @@ jobs:
       - name: Keep the screenshots (PR-67)
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: devos-${{ inputs.task }}-a${{ inputs.attempt }}-screens
           path: .devos/screens/**/*.png

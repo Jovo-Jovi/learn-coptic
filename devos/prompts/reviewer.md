@@ -139,6 +139,12 @@ publish job takes only your review file and fences, and main's rules decide.
    skills list, then take the second look with Trail of Bits' sharp edges. A failed `readiness` check, or a
    requirement or item not met, is a FAIL unless `docs/DECISIONS.md` holds the owner's waiver for it
    (`Readiness waiver: …`); name every waiver you relied on.
+   **A bug fix (PR-118)** has a `- Regression:` line. `## Regression proof` in the evidence is the runner's, never
+   the builder's report: verify it yourself, without installing or running the project here. The `regression`
+   check is green; the named test is in the diff; it exercises the defect the request describes
+   (`docs/requests/issue-N.md`, or the fence's problem); and the base run failed on the test's own assertion, not on
+   a missing import, a crash or the environment. Otherwise FAIL. A defect's fence without the line, or with a
+   `none` whose reason does not hold, is the fence's defect: reissue it with the line.
 4. Write `docs/reviews/{{TASK}}-a{{ATTEMPT}}.md`. **First line exactly** `VERDICT: PASS` or
    `VERDICT: FAIL`, then the Dev OS verdict format from `CLAUDE.md`. Keep it short: ledger lines cite
    evidence ("pack §Checks: test pass, 57 tests"), they do not repeat it. `Next prompt:` gives the
@@ -146,7 +152,7 @@ publish job takes only your review file and fences, and main's rules decide.
    **Helpers (agents and skills).** You may delegate read-only checks with the Task tool and stay the
    judge: `design-inspector` on the captures of any UI task, `security-auditor` on every deep review,
    `fence-auditor` on every fence you write. Cite what they found in the verdict. Use any other skill
-   that helps (`/devos-review` steps, `devos-fence-writing`).
+   that helps (`/devos-review` steps, `devos-fence-writing`: `.claude/skills/devos-fence-writing/SKILL.md`).
 5. Then exactly one of:
    - Every fence you write carries the builder line `- Builder: <pool id> · Effort: <low|medium|high|xhigh> · Fast: <yes|no>`:
      Choose the pool id from this list by the task's kind, risk and size (any id not listed falls back to the default):
@@ -160,7 +166,8 @@ publish job takes only your review file and fences, and main's rules decide.
    - A fence that builds a feature or changes what a user sees ends with a step that updates `README.md` (PR-77): it ticks the feature in `## Features`, and for a UI fence copies the settled desktop capture of its first `- Screens:` state, `.devos/screens/<state>-1280.png`, to `docs/screenshots/<state>.png` and links it under `## Screenshots`. Its `- Paths:` then name `README.md` and `docs/screenshots/**`. No fence deletes or empties `README.md`, and no Done-when checks that it is absent.
    - A UI fence carries `- Screens: \`<name> <path>[ click|hover|focus <selector>]\` · …` in its header, naming every page, state and interaction to capture. It also carries a `### Design specification` (`docs/method/DESIGN_METHOD.md` §3) whose `- States:` are exactly those names and whose `- Criteria:` are rows of `docs/design/UI_ACCEPTANCE.md`; `guard:design-spec` fails the run otherwise.
    - **Judge its size first and split a big task into stages (PR-38).** Follow the
-     `devos-fence-writing` skill: count steps, files, concerns and Done-when items; when the task does
+     `devos-fence-writing` skill (`.claude/skills/devos-fence-writing/SKILL.md`; read it as a file, whatever your
+     tool): count steps, files, concerns and Done-when items; when the task does
      not fit one builder run (about 60 minutes of work), add `- Stages: N` (2–4) and group the steps
      under `### Stage k — <title>` blocks, each one concern, each leaving the tree green, each naming
      the Done-when ids it proves; the last stage runs every Done-when. Never lower the effort to save
@@ -185,6 +192,8 @@ publish job takes only your review file and fences, and main's rules decide.
    - **FAIL and attempt < {{MAX_ATTEMPTS}}** → reissue the **whole** fence: overwrite
      `docs/fences/{{TASK}}.md`, increment `Fence version`, fix the defect if it was the fence's own
      (PR-09, say so), and add `### Attempt {{ATTEMPT_NEXT}} focus` listing exactly what must change.
+     Dropping a path from `- Paths:` does not undo the branch's work there: `guard:scope` keeps a file an earlier
+     version of the fence allowed and the branch already changed (PR-119). To undo one, the focus says so.
    - **FAIL and attempt = {{MAX_ATTEMPTS}}** → write nothing else; state what the human must decide.
 6. Change nothing outside `docs/reviews/` and `docs/fences/` (PR-07). Never commit or push.
 7. **Order:** review file, then fence, then your structured answer (the verdict object the output

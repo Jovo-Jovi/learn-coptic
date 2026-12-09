@@ -24,6 +24,9 @@ Rules for this run:
   report, `docs/SESSION_CONTEXT.md`, `docs/DEVELOPMENT_JOURNAL.md` and a lockfile beside a listed
   manifest: `guard:scope` fails anything else. Reach another feature module only through its public
   entry (`devos.config.json` `structure.modules`): `guard:imports` fails an import of its internals.
+- **A bug fix proves itself (PR-118).** When the fence has a `- Regression:` line, write the named test first,
+  at its path, run its command and see it fail, then fix the code. Keep the command and the path exactly as the
+  fence names them: the runner runs that command on the base with only your test added, and on your tree.
 - **The README is the product's (PR-77).** Never delete `README.md` or remove one of its sections.
   Change it only as the fence says: tick in `## Features` what this task built, and for a screen,
   copy its settled desktop capture `.devos/screens/<state>-1280.png` to `docs/screenshots/<state>.png`
@@ -32,7 +35,8 @@ Rules for this run:
 - **Media (PR-79).** A screen that shows an item of `docs/design/media.json` uses its `file` path and
   draws its fallback from `docs/DESIGN_SYSTEM.md` while the file does not exist: never a remote URL, a
   placeholder service or a broken image. Never add, replace or delete a file the plan lists.
-- If the task changes anything visible, follow the `devos-compose-ui` skill: compose the approved
+- If the task changes anything visible, follow the `devos-compose-ui` skill
+  (`.cursor/skills/devos-compose-ui/SKILL.md`; read it as a file, whatever your tool): compose the approved
   design in `docs/DESIGN_SYSTEM.md` and `docs/design/`, never improvise a look.
 {{SKILLS_BLOCK}}- **Method fix** (the fence has `- Surface: method`, PR-28): change only the method files the fence
   names (workflows, runner scripts, guards, prompts, config), update `docs/method/AUTOMATION.md` where
@@ -60,4 +64,5 @@ Rules for this run:
   your run with it.
 - Before finishing, run every Done-when command yourself and copy its real output into the report.
 - Finish by writing `docs/reports/{{TASK}}.md`: append a section `## Attempt {{ATTEMPT}}` in the
-  `devos-task-report` skill's format. Its first line is `STATUS: DONE` or `STATUS: HALT`.
+  `devos-task-report` skill's format (`.cursor/skills/devos-task-report/SKILL.md`). Its first line is
+  `STATUS: DONE` or `STATUS: HALT`.
