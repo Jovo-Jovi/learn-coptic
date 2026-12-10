@@ -1,6 +1,6 @@
 {
   "$comment": "Written by devos install and devos upgrade. Never edit by hand.",
-  "engine_version": "1.14.5",
+  "engine_version": "1.14.6",
   "files": [
     {
       "path": ".claude/agents/design-inspector.md",
@@ -48,7 +48,7 @@
     },
     {
       "path": ".cursor/hooks/stop-guards.mjs",
-      "sha256": "4d9ff41f9dc7bdf098a01feda221959dfd4c504070837f1623e1a301d0d915b2"
+      "sha256": "269d64809f738ccda101210095d6d5a06542c4fff49a8b2965ec25731da289c3"
     },
     {
       "path": ".cursor/mcp.example.json",
@@ -140,7 +140,7 @@
     },
     {
       "path": ".github/workflows/devos-intake.yml",
-      "sha256": "9a256da9a2be299fa3c1284e73b18460bca0bdd55f7f6107204da4e47e2f37a5"
+      "sha256": "3ff83e6b3971f075dc9e5a9d053deda63e7900435bbfe3d8d1ec567f539869ec"
     },
     {
       "path": ".github/workflows/devos-resume.yml",
@@ -172,7 +172,7 @@
     },
     {
       "path": ".github/workflows/devos-work.yml",
-      "sha256": "73d2a2a3d025567bf8d597c89a2927cb43cc3da487e5b1c16a7d851744be0ed2"
+      "sha256": "e6f52281a6a03ac0041a6a745e5c706136de0d7d770d7f0718a81454a3ebe8e2"
     },
     {
       "path": ".gitignore",
@@ -1152,7 +1152,7 @@
     },
     {
       "path": "docs/method/AUTOMATION.md",
-      "sha256": "941f163a21224de7fbc70950fcdb042dd1517e1b08798f526fdad561918d7236"
+      "sha256": "4077bc60d51847d0f17a2398bb83e0c704759e6b56c738ad15a53ecacb41fdff"
     },
     {
       "path": "docs/method/DESIGN_METHOD.md",
@@ -1220,7 +1220,7 @@
     },
     {
       "path": "scripts/devos/evidence.mjs",
-      "sha256": "ecc610625695ab5d2d55a963a046ad114cf4670c27e62179eb26288142cdafcb"
+      "sha256": "a6b312fb8eeaacc4180cbac89d915e207708b4a26351ca8d682ce01452f2c382"
     },
     {
       "path": "scripts/devos/fence-check.mjs",
@@ -1229,6 +1229,10 @@
     {
       "path": "scripts/devos/firebase.mjs",
       "sha256": "43c8fbd4cc0b1873b6c7ed953ceb8b12adb1f3a9ecd2c63268e79608e0682926"
+    },
+    {
+      "path": "scripts/devos/fix-turn.mjs",
+      "sha256": "ca2de213780e328441faf31e586bb85a4a1ab6857d1052246415a69a14fc80eb"
     },
     {
       "path": "scripts/devos/gh-retry.sh",
@@ -1308,7 +1312,7 @@
     },
     {
       "path": "scripts/devos/publish-verify.mjs",
-      "sha256": "20d732181ccf5b4fcd4c5319d44566a992e49c89d872fdc24acd2154ec132df9"
+      "sha256": "bcbe82fe8628609b6d417f397509e92885aed4d3f892b1650101eebb68520529"
     },
     {
       "path": "scripts/devos/r2.mjs",
@@ -1344,7 +1348,7 @@
     },
     {
       "path": "scripts/devos/run-agent.sh",
-      "sha256": "2a586210e539a7962689c2797e2694f8344ad68a9c8d55a2963b9efc05253778"
+      "sha256": "03c3c17aa8c501f2e820fff53f7dc6919a0710ef59b5cb9649e75c9b6b816069"
     },
     {
       "path": "scripts/devos/run-checks.mjs",
@@ -1400,7 +1404,7 @@
     },
     {
       "path": "scripts/devos/usage.mjs",
-      "sha256": "6e211c03b30ba8f5d7db8260b38abe728b89f076890523787c472881a60b1fdb"
+      "sha256": "66f814ec88892a01bc659341cd57fb2ff3052609980af18abf667bb0c7aeeeda"
     },
     {
       "path": "scripts/devos/vercel-deploy.sh",
