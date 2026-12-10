@@ -19,10 +19,10 @@ Update it in the same commit as the work it describes.
 Learner النطق + gloss on prayer tap, word cards, search (`src/lib/pronounce.ts`).
 Greek letter rules use six endings ⲁⲥ ⲟⲥ ⲓⲥ ⲁⲛ ⲟⲛ ⲓⲛ (as os is an on in)
 plus `pronunciation.json` `spellList` for كي stems those endings miss.
-**Next:** T07 added `/lessons/pronunciation` from the committed pronunciation file; the next task is T08; S17's GATE stays the developer's merge of G-Checks and is not ticked; G-Tests stays the developer's merge of the T04 unit and is not ticked; G-Lessons is this unit's merge and is not ticked.
+**Next:** T08 is done and T09 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The S14 teaching-set checkbox is not ticked. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.
 **Blocked on:** Coptic for All / agpeya.org grant note. Harvest Arabic
 unverified as dictionary. Most prayer tokens still unmarked (ADR-022).
-**Not started:** S10b (optional), S13c, S14. S18 prayer blanks / grants.
+**Not started:** S10b (optional), S13c. S18 prayer blanks / grants. The S14 teaching-set checkbox stays open with 47 rows untagged.
 
 ## Open decisions
 

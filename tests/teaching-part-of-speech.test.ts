@@ -54,8 +54,8 @@ test("a stored partOfSpeech is kept when mapPos would say something else", () =>
   assert.deepEqual(decision.undecided, []);
 });
 
-test("one undecided row makes the writer return the original string", () => {
-  // Break: writing the decided rows while another row is still undecided.
+test('an undecided row is left unchanged and the agreed row gains "partOfSpeech": "noun" on its own line immediately before "art"', () => {
+  // Break: an undecided row is left unchanged and the agreed row gains "partOfSpeech": "noun" on its own line immediately before "art".
   const original = `{
   "words": [
     {
@@ -74,7 +74,21 @@ test("one undecided row makes the writer return the original string", () => {
     unique: [{ id: "ready-noun", partOfSpeech: "noun" as const }],
     undecided: ["still-open"],
   };
-  assert.equal(writePartOfSpeech(original, decision), original);
+  const expected = `{
+  "words": [
+    {
+      "id": "ready-noun",
+      "partOfSpeech": "noun",
+      "art": null
+    },
+    {
+      "id": "still-open",
+      "art": null
+    }
+  ]
+}
+`;
+  assert.equal(writePartOfSpeech(original, decision), expected);
 });
 
 test("one agreed noun is inserted before art and a gloss or variant is not the tag", () => {

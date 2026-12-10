@@ -21,6 +21,7 @@
         "o"
       ],
       "group": 1,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -385,6 +386,7 @@
         "ni"
       ],
       "group": 2,
+      "partOfSpeech": "particle",
       "art": null,
       "audio": null,
       "published": true
@@ -454,6 +456,7 @@
         "kappa"
       ],
       "group": 2,
+      "partOfSpeech": "pronoun",
       "art": null,
       "audio": null,
       "published": true
@@ -477,6 +480,7 @@
         "o"
       ],
       "group": 2,
+      "partOfSpeech": "pronoun",
       "art": null,
       "audio": null,
       "published": true
@@ -499,6 +503,7 @@
         "oou"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -521,6 +526,7 @@
         "eta"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -544,6 +550,7 @@
         "tav"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -568,6 +575,7 @@
         "alpha"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -615,6 +623,7 @@
         "ni"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -661,6 +670,7 @@
         "iota"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -683,6 +693,7 @@
         "alpha"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -767,6 +778,7 @@
         "tav"
       ],
       "group": 3,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -837,6 +849,7 @@
         "khi"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -860,6 +873,7 @@
         "mi"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -882,6 +896,7 @@
         "alpha"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -932,6 +947,7 @@
         "iota"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -955,6 +971,7 @@
         "lola"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1002,6 +1019,7 @@
         "ni"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1049,6 +1067,7 @@
         "tav"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1097,6 +1116,7 @@
         "fai"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1144,6 +1164,7 @@
         "tav"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1193,6 +1214,7 @@
         "ro"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1217,6 +1239,7 @@
         "ni"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1242,6 +1265,7 @@
         "ei"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1312,6 +1336,7 @@
         "iota"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1358,6 +1383,7 @@
         "pi"
       ],
       "group": 4,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1381,6 +1407,7 @@
         "lola"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1404,6 +1431,7 @@
         "kappa"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1428,6 +1456,7 @@
         "iota"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1475,6 +1504,7 @@
         "vida"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1497,6 +1527,7 @@
         "eta"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1595,6 +1626,7 @@
         "ni"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1620,6 +1652,7 @@
         "ni"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1716,6 +1749,7 @@
         "iota"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1858,6 +1892,7 @@
         "ni"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1881,6 +1916,7 @@
         "pi"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1904,6 +1940,7 @@
         "mi"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1927,6 +1964,7 @@
         "mi"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1973,6 +2011,7 @@
         "iota"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -1995,6 +2034,7 @@
         "iota"
       ],
       "group": 5,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2018,6 +2058,7 @@
         "eksi"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2042,6 +2083,7 @@
         "alpha"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2142,6 +2184,7 @@
         "sima"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2238,6 +2281,7 @@
         "mi"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2264,6 +2308,7 @@
         "iota"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2288,6 +2333,7 @@
         "sima"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2356,6 +2402,7 @@
         "eta"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2425,6 +2472,7 @@
         "ti"
       ],
       "group": 6,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2544,6 +2592,7 @@
         "ni"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2592,6 +2641,7 @@
         "epsilon"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2688,6 +2738,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2737,6 +2788,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2763,6 +2815,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2813,6 +2866,7 @@
         "ro"
       ],
       "group": 7,
+      "partOfSpeech": "particle",
       "art": null,
       "audio": null,
       "published": true
@@ -2863,6 +2917,7 @@
         "eta"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2887,6 +2942,7 @@
         "ro"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2911,6 +2967,7 @@
         "ni"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2936,6 +2993,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2961,6 +3019,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -2983,6 +3042,7 @@
         "eta"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3010,6 +3070,7 @@
         "iota"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3036,6 +3097,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3134,6 +3196,7 @@
         "iota"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3158,6 +3221,7 @@
         "mi"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3204,6 +3268,7 @@
         "epsilon"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3251,6 +3316,7 @@
         "alpha"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3275,6 +3341,7 @@
         "ni"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3301,6 +3368,7 @@
         "o"
       ],
       "group": 7,
+      "partOfSpeech": "adjective",
       "art": null,
       "audio": null,
       "published": true
@@ -3326,6 +3394,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3350,6 +3419,7 @@
         "sima"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3374,6 +3444,7 @@
         "alpha"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true
@@ -3402,6 +3473,7 @@
         "tav"
       ],
       "group": 7,
+      "partOfSpeech": "noun",
       "art": null,
       "audio": null,
       "published": true

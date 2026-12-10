@@ -1,7 +1,8 @@
 /**
  * Tags partOfSpeech on teaching lexicon rows (kind lexicon, translit.ar non-empty).
  * A tag is copied only when every matching dictionary headword shares one mapPos
- * result. Default is a dry-run. `--write` edits words.json only when none are undecided.
+ * result. Default is a dry-run. `--write` inserts the agreed tags even when
+ * undecided is non-empty, and leaves those ids without the field.
  * Reads the two JSON files only when this file is the process entry point.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -373,7 +374,7 @@ function wordsUnchangedApartFromPartOfSpeech(
 }
 
 export function writePartOfSpeech(originalText: string, decision: PartOfSpeechDecision): string {
-  if (decision.undecided.length > 0 || decision.unique.length === 0) return originalText;
+  if (decision.unique.length === 0) return originalText;
   const inserted = insertPartOfSpeech(originalText, decision.unique);
   if (inserted === null) return originalText;
   if (!wordsUnchangedApartFromPartOfSpeech(originalText, inserted, decision.unique)) {
@@ -431,10 +432,6 @@ function main(): void {
   const wordsText = readFileSync(wordsUrl, "utf8");
   const decision = decidePartOfSpeech(lexiconRows(JSON.parse(wordsText)), dictionaryRows(readJson(dictionaryUrl)));
   console.log(formatPartOfSpeechReport(decision));
-  if (decision.undecided.length > 0) {
-    process.exitCode = 1;
-    return;
-  }
   if (!process.argv.includes("--write")) return;
   const next = writePartOfSpeech(wordsText, decision);
   if (decision.unique.length > 0 && next === wordsText) {

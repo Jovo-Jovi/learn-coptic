@@ -1,3 +1,11 @@
+## 2026-12-10 · T08 · Teaching-set part of speech
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121.
+  The S14 teaching-set checkbox stays open. T09 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked.
+  G-Tests stays the developer's merge of the T04 unit and is not ticked.
+  G-Lessons is the T07 unit's merge and is not ticked.
+
 ## 2026-12-10 · T07 · Pronunciation lessons
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - Added `/lessons/pronunciation` from the committed pronunciation file.
