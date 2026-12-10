@@ -22,7 +22,8 @@ Exactly one of three outcomes, then the structured answer the output schema requ
    with an honest Risk (3 for anything touching headers, auth, data protection or the boundary) and
    a Gate value on the last task of the request (name it `G-<short name>`), so the human signs it
    off. Add a "Phase outlines" bullet per task.
-   **Size every new task (PR-38)** with the `devos-fence-writing` skill. Planning is where a big
+   **Size every new task (PR-38)** with the `devos-fence-writing` skill
+   (`.claude/skills/devos-fence-writing/SKILL.md`; read it as a file, whatever your tool). Planning is where a big
    piece of work becomes several ledger rows: one task per coherent, reviewable piece (about one to
    three builder runs each), rather than one huge row. Within a task, split further into
    `- Stages: N` when its fence would not fit one builder run.
@@ -35,6 +36,7 @@ Exactly one of three outcomes, then the structured answer the output schema requ
    or be created by its own steps.
    Every fence you write carries `- Layers: <layer> · <layer>` in its header: the layers of `devos/skills/INDEX.md` the task touches (`design`, `motion`, `frontend`, `accessibility`, `architecture`, `backend`, `api`, `database`, `security`, `reliability`, `testing`, `ops`). The runner gives the builder and the reviewer the skills of those layers, and a server-side or deep task always the security layer and a code task the testing layer (PR-55, PR-56, PR-57). Its topics come from the fence's own words, never from its code, paths, file names or what it forbids: add `- Topics: <topic> · <topic>` (the topics of `devos/skills/INDEX.md`) for a topic the task is about that its words do not name (PR-105).
    It also carries `- Paths: \`<glob>\` · …`: every file and folder the task may change, each in backticks (`guard:scope`, PR-58), and `- Dependencies: \`<package>\` · …` or `- Dependencies: none`: every package it may add to a manifest (`guard:deps`, PR-85). Run `node scripts/devos/fence-check.mjs docs/fences/{{NEXT_ID}}.md`, fix its findings and run it again: three runs at most (PR-115); a finding still there after the third is named in your answer, never chased further.
+   A request that reports a defect (something that exists works wrong, not new behaviour) gets a fence with `- Regression: \`<command that runs only the new test>\` · tests \`<path>\``: a test inside `- Paths:` that shows the defect through code the base already has, a unit or integration test when the defect allows it. The runner proves it fails on the base and passes on the fix, the required check `regression` (PR-118). Write `- Regression: none — <reason>` only when no automated test can show the defect.
    A UI task's first fence carries `- Screens: \`<name> <path>[ click|hover|focus <selector>]\` · …` in its header, naming every page, state and interaction to capture. It also carries a `### Design specification` (`docs/method/DESIGN_METHOD.md` §3) whose `- States:` are exactly those names and whose `- Criteria:` are rows of `docs/design/UI_ACCEPTANCE.md`; `guard:design-spec` fails the run otherwise.
 6. Copy the request and your interpretation to `docs/requests/issue-{{ISSUE}}.md` (what was asked,
    what you decided, what you left out and why).

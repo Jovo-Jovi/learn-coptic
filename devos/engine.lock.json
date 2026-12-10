@@ -1,6 +1,6 @@
 {
   "$comment": "Written by devos install and devos upgrade. Never edit by hand.",
-  "engine_version": "1.14.2",
+  "engine_version": "1.14.5",
   "files": [
     {
       "path": ".claude/agents/design-inspector.md",
@@ -32,7 +32,7 @@
     },
     {
       "path": ".claude/skills/devos-fence-writing/SKILL.md",
-      "sha256": "f8aae2f9c050163b855255f6a9229ac067e22898c5189c3646f5ef73d9f635a6"
+      "sha256": "eb8a6a7cea9b9af045f6032c45c2731cf0f38f1fd51b6a2ccf5fdab88da13675"
     },
     {
       "path": ".cursor/cli.json",
@@ -116,31 +116,31 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "5ef7451b4cb521596662d3fc9ea6d2a0251694354c8ae950df61427446c533c3"
+      "sha256": "893ca52a01dc857f704f12c2d9f6bb36e36657e27971ece3135f15e90b2b55eb"
     },
     {
       "path": ".github/workflows/devos-advance.yml",
-      "sha256": "7986137ce0c8adc46f4bfaaea0ae4e4d62329382148e2a13fd9bd26b65b3f62c"
+      "sha256": "99190724d24037dea8ac89e327f7afa5ad827a4570dd83865b9c3b7126357fae"
     },
     {
       "path": ".github/workflows/devos-cycle.yml",
-      "sha256": "658393f77708e8e227f53bbba1295dec7e34cda465b40e15d20e96abca76a0ef"
+      "sha256": "a41e40b4fbf2c8ccf94e04f0aab84eef8f66a9e5d3c910c1f0143442c435a107"
     },
     {
       "path": ".github/workflows/devos-deploy.yml",
-      "sha256": "ecbeb06f2ab57426833c356da2800d094d54073b0b4528c86b3a1d0e195bc604"
+      "sha256": "7772d36776c41b911d1fbdd3e3747016054178b17d00e465d602096519230495"
     },
     {
       "path": ".github/workflows/devos-doctor.yml",
-      "sha256": "8b4b8d02be036ef77c9f9fd5765009b7e134d69e3222c5a504dacdb4f7e4b501"
+      "sha256": "7f036c6e9e79d3b348dd4a0364b164c296c62fa8443757600f4958c30940918f"
     },
     {
       "path": ".github/workflows/devos-intake-planner.yml",
-      "sha256": "d8b4629fff7491d1ad608b95f039f546d0e4ee723f47582397862fbc05782e5b"
+      "sha256": "2e46dbf9c0a34a5f2799eedf8e6dd6c8bd0292f2b87bc490d8f960ddd4a69c3a"
     },
     {
       "path": ".github/workflows/devos-intake.yml",
-      "sha256": "e45c8bcdb46aa528d93aaacff8bbfd5ef70e02c3446f80eb95d17a7b4cf40147"
+      "sha256": "9a256da9a2be299fa3c1284e73b18460bca0bdd55f7f6107204da4e47e2f37a5"
     },
     {
       "path": ".github/workflows/devos-resume.yml",
@@ -148,15 +148,15 @@
     },
     {
       "path": ".github/workflows/devos-review.yml",
-      "sha256": "5f3b3e7390fff26a96ed2df8959ba675bffcf165c39c28d445b200f2a0dcd121"
+      "sha256": "1b236229023bc63b582b6a941d799a714e8728c37ccf6ef0b4e64855def1b869"
     },
     {
       "path": ".github/workflows/devos-second-opinion.yml",
-      "sha256": "96f389991b44419357749ec72385c4ca1a503fc64e8c7ef09c395af4cf380a02"
+      "sha256": "e35ceb03533314773479d8df22ee167ff3deaca721d8e1c39149dbb04bbce994"
     },
     {
       "path": ".github/workflows/devos-setup.yml",
-      "sha256": "8154a97d58524f450094ab0055b9b2ffaa2190781e2b9ff904b618a78a4c1a41"
+      "sha256": "1b999abb0bb4e3f3b08dcccaaaf6869f24faec6c160219887dd2ee3ffe410c9a"
     },
     {
       "path": ".github/workflows/devos-state.yml",
@@ -164,7 +164,7 @@
     },
     {
       "path": ".github/workflows/devos-supervisor.yml",
-      "sha256": "947c00dca82822cd81da33ae7db49b47fba7b5a8da2032a852d5f86231cbe12a"
+      "sha256": "5a5e1aad15d4765e786ca7265b9ebb3fee162d45758e7c167a2284d50f9bfe7b"
     },
     {
       "path": ".github/workflows/devos-wait.yml",
@@ -172,7 +172,7 @@
     },
     {
       "path": ".github/workflows/devos-work.yml",
-      "sha256": "033b8e3eeb4e0c511f49482988be8d1743e59fba13d0a66a156d9c8ec96bdabf"
+      "sha256": "73d2a2a3d025567bf8d597c89a2927cb43cc3da487e5b1c16a7d851744be0ed2"
     },
     {
       "path": ".gitignore",
@@ -212,19 +212,23 @@
     },
     {
       "path": "devos/prompts/blueprint.md",
-      "sha256": "a7bedd85fe3695407675e7d369283d6605c106a74016912c42f4537860a92b87"
+      "sha256": "004b6846b07809c880fd78c3fbe4a2c2cfff153cc0950becbf08d39cbe5c0d7a"
     },
     {
       "path": "devos/prompts/builder.md",
-      "sha256": "6e88f34795e6bd80b1c16cbcec4e544149dbf702024f36d7cabf64015139f260"
+      "sha256": "5a8ce523bfa4b0ac9aa88a42525b9004958c7d4ce908d180b9b5ec81930a1b69"
     },
     {
       "path": "devos/prompts/doctor.md",
       "sha256": "938b4e73acba31a8ef97984547bac9188535effada74f72c66dd0ce720052e7f"
     },
     {
+      "path": "devos/prompts/fence.md",
+      "sha256": "7e974fc22b7449a470f11450dad28335e5021c1e5e693f90f504dd05eb7f89a7"
+    },
+    {
       "path": "devos/prompts/intake.md",
-      "sha256": "7a0c3f921907e86005e3fc973e038af028329685fded0935249081d0a1ea3887"
+      "sha256": "22c3d81d0e5d29340e56617a1e330edce160882d58382c96bd184bdde6602202"
     },
     {
       "path": "devos/prompts/method.md",
@@ -232,11 +236,11 @@
     },
     {
       "path": "devos/prompts/reviewer.md",
-      "sha256": "c0680dc862ce9ed38f40c416083844b7740588d185cfb1bf6957f5d7573b147f"
+      "sha256": "bf77c2840d41f7fdce1070a7cc9520efbaf8c6caa7bcdf1765ea7a015d13d4f0"
     },
     {
       "path": "devos/prompts/revise.md",
-      "sha256": "92b428b23688bf27f0e08e6cd3d68ac399d769a0fa8fefaa2de6465458ca6464"
+      "sha256": "f32dec666d67521366f09243221e597cacf5cd9792ddf1f6ff42752051784028"
     },
     {
       "path": "devos/prompts/supervisor.md",
@@ -1148,7 +1152,7 @@
     },
     {
       "path": "docs/method/AUTOMATION.md",
-      "sha256": "6d245f606907a5f48355a5bf31957321bb53a63d1da1a318a4e622bb643c9790"
+      "sha256": "941f163a21224de7fbc70950fcdb042dd1517e1b08798f526fdad561918d7236"
     },
     {
       "path": "docs/method/DESIGN_METHOD.md",
@@ -1172,7 +1176,7 @@
     },
     {
       "path": "scripts/devos/accept.mjs",
-      "sha256": "935005849eb9a2a38bd7a874c104cdfbf92f57f7041c3412f4c1837372716be5"
+      "sha256": "1561acb99f000579f8196b95e61fe8a0e753a8deaac872e150f87ff7fb148abb"
     },
     {
       "path": "scripts/devos/accounts.sh",
@@ -1216,11 +1220,11 @@
     },
     {
       "path": "scripts/devos/evidence.mjs",
-      "sha256": "cfe09833ef19fe15dceece358e62a70d18b7789d05a186f319ab56fdb9489a17"
+      "sha256": "ecc610625695ab5d2d55a963a046ad114cf4670c27e62179eb26288142cdafcb"
     },
     {
       "path": "scripts/devos/fence-check.mjs",
-      "sha256": "5aab4e537183bcb41e1e9778dff6e4011184c9690bc1333029622e9536fa1283"
+      "sha256": "3ddbe113b1f9818c378a5df07e4c8efb703a6d4cb67187aba2f61ec65083a4e5"
     },
     {
       "path": "scripts/devos/firebase.mjs",
@@ -1304,7 +1308,7 @@
     },
     {
       "path": "scripts/devos/publish-verify.mjs",
-      "sha256": "c44573dae2cd7ec9ba5648ed4c00c76d9a02e0e667405d65411bb0d7cbf34e52"
+      "sha256": "20d732181ccf5b4fcd4c5319d44566a992e49c89d872fdc24acd2154ec132df9"
     },
     {
       "path": "scripts/devos/r2.mjs",
@@ -1315,8 +1319,12 @@
       "sha256": "9cca1bf792416549a4a975bdb2ab8f0d031d8bad563dbfb4bafa716b6bd45096"
     },
     {
+      "path": "scripts/devos/regression.mjs",
+      "sha256": "3668dfe230fe51103ee0767a2a14a9dc61d186f8fd89910e81de596c8d2a40d5"
+    },
+    {
       "path": "scripts/devos/render-prompt.mjs",
-      "sha256": "f7bcd9021a113f0d7ad8d37f16a88dd0f2af26aa88ac9429a3568e3519d727f7"
+      "sha256": "4dc8740d49832e567379b78d5ba1666859fe372bb063e651d89d66d424255693"
     },
     {
       "path": "scripts/devos/report.mjs",
@@ -1372,7 +1380,7 @@
     },
     {
       "path": "scripts/devos/supervisor.mjs",
-      "sha256": "597734361c2cce442eb94213333ca926b7d3720194a43b3afed734f6b770aad1"
+      "sha256": "1e9f5583a7b36317c460027035851162991496e67bff3dbc2e9135f26776eb46"
     },
     {
       "path": "scripts/devos/sync-main.sh",
@@ -1400,7 +1408,7 @@
     },
     {
       "path": "scripts/devos/verdict.mjs",
-      "sha256": "eef3cccb8375c675be5de11b0779be3b18653796803153a08f6b22983ac9577b"
+      "sha256": "e354012d826091585df7a9b3f43bdef5b8648892a4af35d7b9c4dc3a644f8e0b"
     },
     {
       "path": "scripts/guards/boundary.mjs",
@@ -1468,7 +1476,7 @@
     },
     {
       "path": "scripts/guards/scope.mjs",
-      "sha256": "d9ba77bce0bb7e07a923e5b426c86a246a1486f77daa8f8935ab7dea2fafa881"
+      "sha256": "dac7122e695dd0326208d8465357ac0e05eaace378316bcc8d9eecda5ebc6259"
     },
     {
       "path": "scripts/guards/secrets.mjs",
