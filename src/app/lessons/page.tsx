@@ -62,6 +62,16 @@ export default function LessonsPage() {
           </li>
         ))}
       </ul>
+      <Link
+        href="/lessons/pronunciation"
+        data-pronunciation-lesson=""
+        className={cn(
+          "card-face mt-3 flex min-h-11 w-full min-w-0 touch-manipulation flex-col justify-center px-4 py-5 no-underline",
+          "focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none",
+        )}
+      >
+        <span className="text-lg font-semibold text-balance text-text">النطق واللفظ</span>
+      </Link>
     </article>
   );
 }
