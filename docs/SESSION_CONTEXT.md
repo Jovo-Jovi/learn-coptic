@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T06 added the Level 2 grammar list at `/lessons` and stepped pages from the committed grammar points; the next task is T07; S17's GATE stays the developer's merge of G-Checks and is not ticked; G-Tests is the developer's merge of the T04 unit and is not ticked; G-Lessons is T07 and is not ticked.
+T07 added `/lessons/pronunciation` from the committed pronunciation file. The next task is T08. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is this unit's merge and is not ticked.
