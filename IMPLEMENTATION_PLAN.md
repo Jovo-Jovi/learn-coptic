@@ -205,9 +205,9 @@ letter `rules[]`.
       only if a lesson needs prose the JSON cannot hold)
 - [x] `<LetterChip/>` and `<WordCard/>` usable inline
 - [x] Level 2 lesson list rendered; prerequisites enforced in the UI
-- [ ] Pronunciation lessons from `pronunciation.json` (two systems,
+- [x] Pronunciation lessons from `pronunciation.json` (two systems,
       diphthongs, jinkim, pitfalls, drills)
-- [ ] No schema change required — if one seems necessary, stop and ask
+- [x] No schema change required — if one seems necessary, stop and ask
 
 Do not start this step in the same session as S13c. ParseReady lives
 on S17 (test set only). A token with no highlight is still expected.

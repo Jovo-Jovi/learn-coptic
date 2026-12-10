@@ -1,3 +1,11 @@
+## 2026-12-10 · T07 · Pronunciation lessons
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Added `/lessons/pronunciation` from the committed pronunciation file.
+  T08 is next.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked.
+  G-Tests stays the developer's merge of the T04 unit and is not ticked.
+  G-Lessons is this unit's merge and is not ticked.
+
 ## 2026-12-07 · T06 · Level 2 grammar lessons
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - Added `/lessons` and `/lessons/[id]` from the committed grammar points.
