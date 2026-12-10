@@ -16,7 +16,7 @@ export const freeSerif = localFont({
   src: "./fonts/FreeSerif.ttf",
   display: "swap",
   variable: "--font-free-serif",
-  fallback: ["Noto Sans Coptic", "serif"],
+  fallback: ["serif"],
 });
 
 /** Fallback if FreeSerif misses a codepoint. SIL OFL 1.1. */

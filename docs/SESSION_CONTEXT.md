@@ -2,7 +2,7 @@
 
 DEV_OS's state file (handbook §5.5). The project's own `docs/session-context.md` is kept and updated beside it (OD-06).
 
-**Phase:** P01 — Checks and tests. **Stage:** production (https://learn-coptic.vercel.app).
+**Phase:** P02 — Lessons. **Stage:** production (https://learn-coptic.vercel.app).
 
 ## Done
 
@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T04 added `@playwright/test` and `@axe-core/playwright` and one end-to-end test of the core flow; the next task is T05; S17's GATE stays the developer's merge of G-Checks and is not ticked in this task; G-Tests is the developer's merge of this unit and is not ticked in `IMPLEMENTATION_PLAN.md`.
+T07 added `/lessons/pronunciation` from the committed pronunciation file. The next task is T08. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is this unit's merge and is not ticked.

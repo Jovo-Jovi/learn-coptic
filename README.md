@@ -39,10 +39,23 @@ starts in Arabic, the way a Sunday-school teacher talks.
 | **[بحث](https://learn-coptic.vercel.app/search)** | دور بالعربي أو بالقبطي. المعنى ظاهر مع الحرف |
 | **[التدريب والكويز](https://learn-coptic.vercel.app/practice)** | تمرين قراءة، وكويز حرف↔صوت وكلمة↔معنى. الصناديق على الموبايل، من غير حساب |
 | **[الصلوات](https://learn-coptic.vercel.app/prayers)** | خين إفران، الربانية، الشكر، المزمور الخمسون. دوس على الكلمة القبطي يتعلّم المعنى في السطر العربي |
+| **[المستوى الثاني: أساسيات القواعد](https://learn-coptic.vercel.app/lessons)** | ١٠ دروس من ملاحظات القواعد المحفوظة. كل درس خطوات، وزر التالي يفتح الخطوة اللي بعدها |
+| **[النطق واللفظ](https://learn-coptic.vercel.app/lessons/pronunciation)** | النظامين، الحروف مع بعض، الجينكم، غلط وصح، وتمارين القراءة، من الملف المحفوظ. |
 | **يونيكود** | تنسخه. خط السيريف افتراضي؛ سانس وأثناسيوس اختياريين من فوق |
 | **الموبايل** | ظلام افتراضي، وضع نهاري، ويتثبت كتطبيق (PWA) على أندرويد |
 
 Phone-first. Dark by default. يشتغل في المتصفح اللي عندك.
+
+## Features
+
+- [x] المستوى الثاني: أساسيات القواعد (`/lessons`)
+- [x] النطق واللفظ (`/lessons/pronunciation`)
+
+## Screenshots
+
+![المستوى الثاني: أساسيات القواعد](docs/screenshots/lessons.png)
+
+![النطق واللفظ](docs/screenshots/pronunciation.png)
 
 ## لمين
 
@@ -73,12 +86,12 @@ by Zod before the site builds:
 | `src/data/json/prayers.json` | four prayers, line tokens for tap-highlight |
 | `src/data/json/curriculum.json` | levels → lessons |
 | `src/data/json/pronunciation.json` | church-modern vs old Bohairic notes |
-| `src/data/json/grammar-rules.json` | owner grammar notes (lesson UI comes later) |
+| `src/data/json/grammar-rules.json` | owner grammar notes; the Level 2 list is `/lessons` |
 
 ## Next
 
 Prayer audio synced to the lines. Pictures for the teaching-set nouns, not
-the whole dictionary. Grammar lessons on screen.
+the whole dictionary.
 
 ## Stack
 

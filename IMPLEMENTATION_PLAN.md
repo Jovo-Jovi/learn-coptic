@@ -201,13 +201,13 @@ Partial coverage. 8,635 illustrated words is not a goal.
 Owner notes 10/10 are in `grammar-rules.json`. Each point’s sections are
 the lesson steps. Pronunciation extras are in `pronunciation.json` plus
 letter `rules[]`.
-- [ ] Stepped grammar lessons from `grammar-rules.json` (JSON-first; MDX
+- [x] Stepped grammar lessons from `grammar-rules.json` (JSON-first; MDX
       only if a lesson needs prose the JSON cannot hold)
-- [ ] `<LetterChip/>` and `<WordCard/>` usable inline
-- [ ] Level 2 lesson list rendered; prerequisites enforced in the UI
-- [ ] Pronunciation lessons from `pronunciation.json` (two systems,
+- [x] `<LetterChip/>` and `<WordCard/>` usable inline
+- [x] Level 2 lesson list rendered; prerequisites enforced in the UI
+- [x] Pronunciation lessons from `pronunciation.json` (two systems,
       diphthongs, jinkim, pitfalls, drills)
-- [ ] No schema change required — if one seems necessary, stop and ask
+- [x] No schema change required — if one seems necessary, stop and ask
 
 Do not start this step in the same session as S13c. ParseReady lives
 on S17 (test set only). A token with no highlight is still expected.
@@ -252,7 +252,7 @@ KELLIA English into `meaning.ar`.
       (ⲙⲁⲣⲉ-, ⲁ- + subject, ⲛ̀ϫⲉ, ⲙ̀ⲙⲟ-, ⲉϫⲉⲛ)
 - [ ] No merge of KELLIA, Coptic Compass, coptic-words, copticmt, or copticlingo
       `copticsite.json` without a written grant
-- [ ] Refresh `docs/gaps.md` with `npx tsx scripts/report-gaps.mts` after
+- [x] Refresh `docs/gaps.md` with `npx tsx scripts/report-gaps.mts` after
       any parse or dictionary change
 
 ---
