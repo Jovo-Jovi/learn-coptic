@@ -85,7 +85,7 @@ function CopticIsolate({
   return (
     <div
       dir="ltr"
-      className="min-w-0 flex-1 [unicode-bidi:isolate] [&_.coptic-paint]:block [&_.coptic-paint]:max-w-full"
+      className="w-fit max-w-full min-w-0 [unicode-bidi:isolate] [&_.coptic-paint]:block [&_.coptic-paint]:max-w-full"
     >
       <CopticPaint
         unicode={coptic.coptic}
