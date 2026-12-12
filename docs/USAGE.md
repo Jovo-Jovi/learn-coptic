@@ -11,19 +11,19 @@ Every agent run of this project, totalled from the records in `docs/usage/`: one
   supervisor's second opinions, and a change request answered without a plan. Each shows its usage on its own run
   page or comment.
 
-Runs: 42 · Not reported: 1 · Last run: 2026-12-12T12:43:55.129Z
+Runs: 46 · Not reported: 1 · Last run: 2026-12-12T15:41:17.755Z
 
 ## Total
 
 | Runs | Input | Output | Cache read | Cache write | Cost (USD) |
 |---|---|---|---|---|---|
-| 42 | 9,392,248 | 2,311,146 | 217,669,248 | 0 | — |
+| 46 | 10,220,692 | 2,496,656 | 239,047,680 | 0 | — |
 
 ## By model
 
 | Tool | Model | Runs | Input | Output | Cache read | Cache write | Cost (USD) |
 |---|---|---|---|---|---|---|---|
-| cursor | grok-4.7-xhigh | 41 | 9,328,768 | 2,306,639 | 216,912,512 | 0 | — |
+| cursor | grok-4.7-xhigh | 45 | 10,157,212 | 2,492,149 | 238,290,944 | 0 | — |
 | cursor | grok-4.7-low | 1 | 63,480 | 4,507 | 756,736 | 0 | — |
 
 ## By stage
@@ -32,8 +32,8 @@ Runs: 42 · Not reported: 1 · Last run: 2026-12-12T12:43:55.129Z
 |---|---|---|---|---|---|---|
 | intake | 1 | 827,506 | 118,881 | 9,572,224 | 0 | — |
 | revise | 1 | 195,710 | 73,280 | 7,426,816 | 0 | — |
-| builder | 25 | 4,871,607 | 1,386,947 | 142,862,848 | 0 | — |
-| reviewer | 15 | 3,497,425 | 732,038 | 57,807,360 | 0 | — |
+| builder | 28 | 5,482,235 | 1,524,794 | 161,113,856 | 0 | — |
+| reviewer | 16 | 3,715,241 | 779,701 | 60,934,784 | 0 | — |
 
 ## By task
 
@@ -51,3 +51,4 @@ Runs: 42 · Not reported: 1 · Last run: 2026-12-12T12:43:55.129Z
 | T09 | 2 | 204,723 | 67,603 | 7,430,016 | 0 | — |
 | T10 | 3 | 395,571 | 127,948 | 14,198,272 | 0 | — |
 | T11 | 4 | 1,132,769 | 272,351 | 28,979,328 | 0 | — |
+| T12 | 4 | 828,444 | 185,510 | 21,378,432 | 0 | — |

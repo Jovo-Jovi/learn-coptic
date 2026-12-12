@@ -26,7 +26,7 @@ merge of that unit's acceptance pull request.
 | T09 | P03 | J4 | Artwork schema: ai-generated licence and provenance | 3 | — | [x] | PASS a1 — docs/reviews/T09-a1.md |
 | T10 | P03 | J8 | Word art on teaching-set cards, shown a whole theme at a time | 2 | G-Art | [x] | PASS a1 — docs/reviews/T10-a1.md |
 | T11 | P04 | J8 | Synced prayer audio for one prayer | 3 | G-Prayer-Audio | [x] | PASS a1 — docs/reviews/T11-a1.md |
-| T12 | P05 | J9 | Production readiness of the live pages (launch task) | 3 | G-Readiness | [ ] | — |
+| T12 | P05 | J9 | Production readiness of the live pages (launch task) | 3 | G-Readiness | [x] | PASS a1 — docs/reviews/T12-a1.md |
 
 ## Notes on the rows
 
