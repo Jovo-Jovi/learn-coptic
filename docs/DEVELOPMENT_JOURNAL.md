@@ -39,3 +39,15 @@ T06 added the Level 2 grammar list at `/lessons` and stepped pages from the comm
 ## 2026-12-10 — T07 pronunciation lessons
 
 T07 added `/lessons/pronunciation` from the committed pronunciation file. The next task is T08. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is this unit's merge and is not ticked.
+
+## 2026-12-10 — T08 teaching-set part of speech
+
+T08 copied `partOfSpeech` onto the teaching lexicon rows whose matching headwords share one `mapPos` result. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The S14 teaching-set checkbox stays open. The next task is T09. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.
+
+## 2026-12-12 — T09 artwork schema
+
+T09 added `ai-generated` to `Artwork.license`. Provenance is required only for that licence. The `Schema:` checkbox is ticked. `ran` was not edited. The S14 teaching-set checkbox stays open. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The next task is T10. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.
+
+## 2026-12-12 — T10 letter-page word art
+
+A letter page shows a picture on an example card only when that shown set's concrete nouns are complete; otherwise the card stays as it is. No image file was added. `ran` is not shown. `Scope:` and `One prompt` are not ticked. `800×800` and `Validator` are ticked. The `Schema:` checkbox stays ticked. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The next task is T11. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked. G-Art is this unit's merge and is not ticked.

@@ -17,7 +17,7 @@ them exactly.
 | `GrammarPoint`, `GrammarSection`, `GrammarTable`, `GrammarExample`, `GrammarAffix` | the owner's grammar notes and the affix rows (`parseReady`) | `grammar-rules.json` |
 | `PronunciationFile`, `PronunciationExample` | the two pronunciation systems, diphthongs, jinkim, pitfalls, drills | `pronunciation.json` |
 | `AudioClip` | a recording: source, reciter, dialect, licence | inside `Letter`, `Word`, `Prayer` |
-| `Artwork` | an image for a word, with its licence (and, from T09, its provenance) | inside `Word` |
+| `Artwork` | an image for a word, with its licence (and its provenance (model, prompt, date) when the licence is ai-generated) | inside `Word` |
 | `GroupId` | a letter group, 1–7 | everywhere |
 | `LeitnerBox`, `LeitnerCard`, `LeitnerState` | the quiz's spaced-repetition boxes 1–5 and the learner's saved state | `src/lib/leitner.ts` |
 | `SearchRecord`, `SlimSearchRecord` | one entry of the build-time search index | `src/lib/search-core.ts` |

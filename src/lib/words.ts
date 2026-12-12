@@ -75,6 +75,7 @@ export type WordCardModel = {
   group: GroupId | null;
   letterIds: string[];
   audioSrc: string | null;
+  artwork?: { src: string; altAr: string } | null;
 };
 
 export function toWordCardModel(word: Word): WordCardModel {

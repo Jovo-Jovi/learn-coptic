@@ -188,14 +188,15 @@ this step done.
 ### S14 · Teaching-set word art
 Partial coverage. 8,635 illustrated words is not a goal.
 - [ ] Scope: teaching set (147), **concrete nouns** only. Tag
-      `partOfSpeech` on the 121 curriculum lexicon rows first (only 2
-      are tagged today). No particles, no abstract verbs, no drills
-- [ ] Schema: add `"ai-generated"` to `Artwork.license`; optional
+      `partOfSpeech` on the 121 curriculum lexicon rows first (`2 + 72 = 74`
+      rows carry `partOfSpeech` and 47 remain without it (`74 + 47 = 121`)).
+      No particles, no abstract verbs, no drills
+- [x] Schema: add `"ai-generated"` to `Artwork.license`; optional
       `provenance: { model, prompt, date }` — record the prompt
 - [ ] One prompt template and one palette for the whole set; fill in
       themed batches so a half-illustrated letter page never ships
-- [ ] 800×800 WebP, `next/image`, lazy loaded; `alt.ar` on every image
-- [ ] Validator does not require art on harvest rows
+- [x] 800×800 WebP, `next/image`, lazy loaded; `alt.ar` on every image
+- [x] Validator does not require art on harvest rows
 
 ### S15 · Grammar lesson UI
 Owner notes 10/10 are in `grammar-rules.json`. Each point’s sections are
