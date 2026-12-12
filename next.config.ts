@@ -21,6 +21,7 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   turbopack: {
     root: process.cwd(),
   },
@@ -37,6 +38,7 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), clipboard-write=(self)",
           },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
         ],
       },
     ];
