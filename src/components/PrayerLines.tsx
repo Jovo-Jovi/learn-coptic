@@ -1,5 +1,6 @@
 import type { Prayer } from "@/data/schema";
 import { PrayerReader } from "@/components/PrayerReader";
+import { prayerPlayback } from "@/features/prayer-audio";
 import { highlightKey } from "@/lib/arabic-highlight";
 import { normalizeCoptic } from "@/lib/coptic-text";
 import { foldCopticLower } from "@/lib/letters";
@@ -15,6 +16,7 @@ import { learnerSpeak, type LearnerSpeak } from "@/lib/pronounce";
 import { getWordById } from "@/lib/words";
 
 export function PrayerLines({ prayer }: { prayer: Prayer }) {
+  const playback = prayerPlayback(prayer);
   const glosses: Record<string, { ar: string }> = {};
   for (const line of prayer.lines) {
     for (const token of line.tokens) {
@@ -57,6 +59,7 @@ export function PrayerLines({ prayer }: { prayer: Prayer }) {
   return (
     <PrayerReader
       prayer={prayer}
+      playback={playback}
       highlights={highlights}
       captions={captions}
       speaks={speaks}
