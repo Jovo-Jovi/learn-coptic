@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import type { WordCardModel } from "@/lib/words";
 import { CopticPaint } from "@/components/CopticPaint";
@@ -93,6 +94,16 @@ export function WordCard({ word }: { word: WordCardModel }) {
           inert={!open}
         >
           <div className="flex flex-col items-center gap-3 border-t border-hairline px-4 pt-3 pb-5">
+            {word.artwork ? (
+              <Image
+                src={word.artwork.src}
+                alt={word.artwork.altAr}
+                width={800}
+                height={800}
+                loading="lazy"
+                className="size-[1.75rem] min-w-0 overflow-hidden object-cover sm:size-[2.25rem]"
+              />
+            ) : null}
             {word.meaningAr ? (
               <p className="text-base font-semibold text-text">{word.meaningAr}</p>
             ) : null}

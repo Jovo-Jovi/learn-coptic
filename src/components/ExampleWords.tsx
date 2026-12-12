@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WordGrid } from "@/components/WordGrid";
+import { shownThemeArt } from "@/features/word-art";
 import { easternDigits } from "@/lib/letters";
 import { toWordCardModel, type WordCardModel } from "@/lib/words";
 import type { Word } from "@/data/schema";
@@ -15,7 +16,13 @@ export function ExampleWords({
 }) {
   if (total === 0) return null;
 
-  const models: WordCardModel[] = shown.map(toWordCardModel);
+  const theme = shownThemeArt(shown);
+  const models: WordCardModel[] = shown.map((word) => {
+    const model = toWordCardModel(word);
+    const artwork = theme[word.id];
+    if (!artwork) return model;
+    return { ...model, artwork };
+  });
   const remaining = total - shown.length;
 
   return (
