@@ -1,3 +1,13 @@
+## 2026-12-12 · T11 · Synced prayer audio
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- A prayer page plays its full recording only when that local file is on disk and every line has a start and an end; otherwise the page stays as it is. No audio file was added. `khen-efran` is not played. T12 is next. Both mp3s are still absent.
+- `One prayer end to end` and `Recordings over` are not ticked. `Active line` and `Works with the audio muted` are ticked. `Active line` is ticked because `timeupdate` marks the line. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. `Scope:` and `One prompt` are not ticked. `800×800`, `Validator`, and `Schema:` are ticked.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked.
+  G-Tests stays the developer's merge of the T04 unit and is not ticked.
+  G-Lessons is the T07 unit's merge and is not ticked.
+  G-Art stays the developer's merge of the T10 unit and is not ticked.
+  G-Prayer-Audio is this unit's merge and is not ticked.
+
 ## 2026-12-12 · T10 · Letter-page word art
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - A letter page shows a picture on an example card only when that shown set's concrete nouns are complete; otherwise the card stays as it is. No image file was added. `ran` is not shown. T11 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121.
