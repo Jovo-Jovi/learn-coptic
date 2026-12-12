@@ -178,9 +178,9 @@ Depends on S16. Schema already has `PrayerLine.tokens`.
 
 ### S13c · Synced prayer audio
 - [ ] One prayer end to end, full recording + per-line `startSec`/`endSec`
-- [ ] Active line highlights during playback; tapping a line seeks to it
+- [x] Active line highlights during playback; tapping a line seeks to it
 - [ ] Recordings over ~2 minutes go to object storage, not git
-- [ ] Works with the audio muted — text alone is still a complete lesson
+- [x] Works with the audio muted — text alone is still a complete lesson
 
 `khen-efran` still points at missing `/audio/prayers/` files. That is not
 this step done.

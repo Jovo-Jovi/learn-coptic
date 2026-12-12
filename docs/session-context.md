@@ -19,10 +19,10 @@ Update it in the same commit as the work it describes.
 Learner النطق + gloss on prayer tap, word cards, search (`src/lib/pronounce.ts`).
 Greek letter rules use six endings ⲁⲥ ⲟⲥ ⲓⲥ ⲁⲛ ⲟⲛ ⲓⲛ (as os is an on in)
 plus `pronunciation.json` `spellList` for كي stems those endings miss.
-**Next:** T10 is done and T11 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. `Scope:` and `One prompt` are not ticked. `800×800` and `Validator` are ticked. The `Schema:` checkbox stays ticked. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked. G-Art is this unit's merge and is not ticked.
+**Next:** T11 is done and T12 is next. `One prayer end to end` and `Recordings over` are not ticked. `Active line` and `Works with the audio muted` are ticked. `Active line` is ticked because `timeupdate` marks the line. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. `Scope:` and `One prompt` are not ticked. `800×800`, `Validator`, and `Schema:` are ticked. No audio file was added. `khen-efran` is not played. Both mp3s are still absent. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked. G-Art stays the developer's merge of the T10 unit and is not ticked. G-Prayer-Audio is this unit's merge and is not ticked.
 **Blocked on:** Coptic for All / agpeya.org grant note. Harvest Arabic
 unverified as dictionary. Most prayer tokens still unmarked (ADR-022).
-**Not started:** S10b (optional), S13c. S18 prayer blanks / grants. The S14 teaching-set checkbox stays open with 47 rows untagged.
+**Not started:** S10b (optional). S13c keeps `One prayer end to end` and `Recordings over` open. S18 prayer blanks / grants. The S14 teaching-set checkbox stays open with 47 rows untagged.
 
 ## Open decisions
 
@@ -58,7 +58,8 @@ unverified as dictionary. Most prayer tokens still unmarked (ADR-022).
 - Routes: previous plus **`/quiz`**. Leitner key `learn-coptic:leitner`.
 - Production: https://learn-coptic.vercel.app.
 - GitHub `README.md` lists live learner features (audio, search, quiz,
-  prayers, dictionary, Level 2 grammar). S13c / S14 stay in Next, not as shipped.
+  prayers, dictionary, Level 2 grammar) and ticks the prayer-page player
+  rule. The recording is not shipped. S14 stays open.
 
 ## Notes
 
