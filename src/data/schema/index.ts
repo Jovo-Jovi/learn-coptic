@@ -41,8 +41,16 @@ export const AudioClip = z.object({
   dialect: z.enum(["bohairic-old", "bohairic-modern"]).default("bohairic-modern"),
 });
 
+/** How a generated image was made. Required only when license is ai-generated. */
+const artworkProvenance = z.object({
+  model: z.string().min(1),
+  prompt: z.string().min(1),
+  date: z.iso.date(),
+});
+
 /** Art for a word's meaning. License is required because you will be
- *  commissioning, drawing, or generating these — record it once, at entry. */
+ *  commissioning, drawing, or generating these — record it once, at entry.
+ *  provenance stays optional on every licence except ai-generated. */
 export const Artwork = z.object({
   src: z.string(),
   width: z.number().int().positive(),
@@ -51,9 +59,14 @@ export const Artwork = z.object({
   style: z.enum(["illustration", "photo", "icon", "manuscript"]),
   license: z.enum([
     "own-work", "commissioned", "cc0", "cc-by-4.0", "cc-by-sa-4.0", "public-domain",
+    "ai-generated",
   ]),
   credit: z.object({ name: z.string(), url: z.string().url().optional() }).optional(),
-});
+  provenance: artworkProvenance.optional(),
+}).refine(
+  (artwork) => artwork.license !== "ai-generated" || artwork.provenance !== undefined,
+  { path: ["provenance"], error: "provenance is required when license is ai-generated" },
+);
 
 /* ------------------------------------------------------------------ */
 /* Letters                                                             */
