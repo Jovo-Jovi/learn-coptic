@@ -2,7 +2,7 @@
 
 DEV_OS's state file (handbook §5.5). The project's own `docs/session-context.md` is kept and updated beside it (OD-06).
 
-**Phase:** P04 — Prayer audio. **Stage:** production (https://learn-coptic.vercel.app).
+**Phase:** P05 — Readiness. **Stage:** production (https://learn-coptic.vercel.app).
 
 ## Done
 
@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T10 is done and T11 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. `Scope:` and `One prompt` are not ticked. `800×800` and `Validator` are ticked. The `Schema:` checkbox stays ticked. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked. G-Art is this unit's merge and is not ticked.
+T11 is done and T12 is next. `One prayer end to end` and `Recordings over` are not ticked. `Active line` and `Works with the audio muted` are ticked. `Active line` is ticked because `timeupdate` marks the line. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. `Scope:` and `One prompt` are not ticked. `800×800`, `Validator`, and `Schema:` are ticked. No audio file was added. `khen-efran` is not played. Both mp3s are still absent. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked. G-Art stays the developer's merge of the T10 unit and is not ticked. G-Prayer-Audio is this unit's merge and is not ticked.
