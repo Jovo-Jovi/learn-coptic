@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T08 is done and T09 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The S14 teaching-set checkbox is not ticked. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.
+T09 is done and T10 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The S14 teaching-set checkbox is not ticked. The `Schema:` checkbox is ticked. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.

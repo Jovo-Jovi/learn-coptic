@@ -191,7 +191,7 @@ Partial coverage. 8,635 illustrated words is not a goal.
       `partOfSpeech` on the 121 curriculum lexicon rows first (`2 + 72 = 74`
       rows carry `partOfSpeech` and 47 remain without it (`74 + 47 = 121`)).
       No particles, no abstract verbs, no drills
-- [ ] Schema: add `"ai-generated"` to `Artwork.license`; optional
+- [x] Schema: add `"ai-generated"` to `Artwork.license`; optional
       `provenance: { model, prompt, date }` — record the prompt
 - [ ] One prompt template and one palette for the whole set; fill in
       themed batches so a half-illustrated letter page never ships

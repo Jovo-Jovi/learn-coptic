@@ -47,6 +47,8 @@ cards (T10, `src/features/word-art`) and synced audio on one prayer page (T11, `
 - **The teaching set is the quiz and art scope** (OD-28): harvest Arabic is never quizzed.
 - **Prayer tokens never guess** (OD-29, OD-31): null is better than a wrong gloss.
 - **A schema change is a decision**: it stops at the developer's gate (OD-07) and needs a reason in its fence.
-  S15 needs none ("if one seems necessary, stop and ask").
+  S15 needs none ("if one seems necessary, stop and ask"). `Artwork.license` accepts `ai-generated`.
+  `Artwork.provenance` is `{ model, prompt, date }` and is required only for that licence. The stored `ran`
+  row stays `commissioned` with no provenance object.
 - **Bulk edits by script**, which refuses to write on a mismatch and never overwrites a stored row (OD-32). The mismatch `scripts/tag-teaching-pos.mts` restores on is any Word changed apart from the inserted field.
 - **Every source is credited and licensed** (`docs/sources.md`, `docs/security.md`, `/about`).
