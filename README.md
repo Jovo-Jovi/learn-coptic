@@ -50,8 +50,11 @@ Phone-first. Dark by default. يشتغل في المتصفح اللي عندك.
 
 - [x] المستوى الثاني: أساسيات القواعد (`/lessons`)
 - [x] النطق واللفظ (`/lessons/pronunciation`)
+- [x] الصور بتظهر على بطاقات أمثلة الحرف بس لما الأسماء المحسوسة في المجموعة المعروضة تبقى كاملة، وغير كده البطاقة تفضل زي ما هي
 
 ## Screenshots
+
+![كلمات حرف رو](docs/screenshots/vocabulary-ro.png)
 
 ![المستوى الثاني: أساسيات القواعد](docs/screenshots/lessons.png)
 

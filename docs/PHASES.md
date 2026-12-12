@@ -24,7 +24,7 @@ merge of that unit's acceptance pull request.
 | T07 | P02 | J8 | Pronunciation lessons from pronunciation.json | 2 | G-Lessons | [x] | PASS a2 — docs/reviews/T07-a2.md |
 | T08 | P03 | J7 | Tag partOfSpeech on the 121 teaching-set lexicon rows | 3 | — | [x] | PASS a2 — docs/reviews/T08-a2.md |
 | T09 | P03 | J4 | Artwork schema: ai-generated licence and provenance | 3 | — | [x] | PASS a1 — docs/reviews/T09-a1.md |
-| T10 | P03 | J8 | Word art on teaching-set cards, shown a whole theme at a time | 2 | G-Art | [ ] | — |
+| T10 | P03 | J8 | Word art on teaching-set cards, shown a whole theme at a time | 2 | G-Art | [x] | PASS a1 — docs/reviews/T10-a1.md |
 | T11 | P04 | J8 | Synced prayer audio for one prayer | 3 | G-Prayer-Audio | [ ] | — |
 | T12 | P05 | J9 | Production readiness of the live pages (launch task) | 3 | G-Readiness | [ ] | — |
 
