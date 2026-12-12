@@ -39,3 +39,7 @@ T06 added the Level 2 grammar list at `/lessons` and stepped pages from the comm
 ## 2026-12-10 — T07 pronunciation lessons
 
 T07 added `/lessons/pronunciation` from the committed pronunciation file. The next task is T08. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is this unit's merge and is not ticked.
+
+## 2026-12-10 — T08 teaching-set part of speech
+
+T08 copied `partOfSpeech` onto the teaching lexicon rows whose matching headwords share one `mapPos` result. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The S14 teaching-set checkbox stays open. The next task is T09. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.

@@ -10,7 +10,7 @@ transliteration, key or codepoint (`docs/STACK.md` §6).
 | File | Entity (`docs/GLOSSARY.md` §1) | Holds today | Read by |
 |---|---|---|---|
 | `letters.json` | `Letter` | 32 letters, one home group each (groups total 5/4/4/7/4/5/3), Arabic names, `athanasiusKey`, pronunciation `rules[]` and notes, letter audio | `src/lib/letters.ts` |
-| `words.json` | `Word` | 11,858 rows: the 147-row teaching set (121 lexicon, 11 drill, 15 name), the Andreas harvest, the unique Thabet lemmas; `normalized`, `lemma`, `published` | `src/lib/words.ts` |
+| `words.json` | `Word` | 11,858 rows: the 147-row teaching set (121 lexicon, 11 drill, 15 name), the Andreas harvest, the unique Thabet lemmas; `normalized`, `lemma`, `published`. A teaching-lexicon `partOfSpeech` is copied only when every matching headword shares one `mapPos` result from `scripts/tag-teaching-pos.mts`; a row with no match or a disagreement stays without the field, and those undecided rows do not block the agreed inserts | `src/lib/words.ts` |
 | `prayers.json` | `Prayer`, `PrayerLine` | 4 prayers (`khen-efran`, `lords-prayer`, `thanksgiving`, `psalm-50`), each line Coptic + Arabic + tokens; `startSec`/`endSec` for synced audio | `src/lib/prayers.ts` |
 | `curriculum.json` | `Level`, `Lesson` | Level 1 (the seven letter groups) complete; Level 2 stubbed | `src/lib/curriculum.ts` |
 | `grammar-rules.json` | `GrammarPoint` …, `GrammarAffix` | the owner's 10/10 grammar notes; 13 affixes `parseReady` | `src/lib/grammar-rules.ts` |
@@ -48,5 +48,5 @@ cards (T10, `src/features/word-art`) and synced audio on one prayer page (T11, `
 - **Prayer tokens never guess** (OD-29, OD-31): null is better than a wrong gloss.
 - **A schema change is a decision**: it stops at the developer's gate (OD-07) and needs a reason in its fence.
   S15 needs none ("if one seems necessary, stop and ask").
-- **Bulk edits by script**, which refuses to write on a mismatch and never overwrites a stored row (OD-32).
+- **Bulk edits by script**, which refuses to write on a mismatch and never overwrites a stored row (OD-32). The mismatch `scripts/tag-teaching-pos.mts` restores on is any Word changed apart from the inserted field.
 - **Every source is credited and licensed** (`docs/sources.md`, `docs/security.md`, `/about`).

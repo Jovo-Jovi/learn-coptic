@@ -2,7 +2,7 @@
 
 DEV_OS's state file (handbook §5.5). The project's own `docs/session-context.md` is kept and updated beside it (OD-06).
 
-**Phase:** P02 — Lessons. **Stage:** production (https://learn-coptic.vercel.app).
+**Phase:** P03 — Word art. **Stage:** production (https://learn-coptic.vercel.app).
 
 ## Done
 
@@ -16,4 +16,4 @@ None.
 
 ## Next action
 
-T07 added `/lessons/pronunciation` from the committed pronunciation file. The next task is T08. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is this unit's merge and is not ticked.
+T08 is done and T09 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121. The S14 teaching-set checkbox is not ticked. S17's GATE stays the developer's merge of G-Checks and is not ticked. G-Tests stays the developer's merge of the T04 unit and is not ticked. G-Lessons is the T07 unit's merge and is not ticked.
