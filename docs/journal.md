@@ -1,3 +1,12 @@
+## 2026-12-12 · T10 · Letter-page word art
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- A letter page shows a picture on an example card only when that shown set's concrete nouns are complete; otherwise the card stays as it is. No image file was added. `ran` is not shown. T11 is next. 72 copied this run + 2 already noun = 74 with the field; 47 without; 74 + 47 = 121.
+- `Scope:` and `One prompt` are not ticked. `800×800` and `Validator` are ticked. The `Schema:` checkbox stays ticked.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked.
+  G-Tests stays the developer's merge of the T04 unit and is not ticked.
+  G-Lessons is the T07 unit's merge and is not ticked.
+  G-Art is this unit's merge and is not ticked.
+
 ## 2026-12-12 · T09 · Artwork schema
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - The `Schema:` checkbox is ticked. `Artwork.license` now includes `ai-generated`.

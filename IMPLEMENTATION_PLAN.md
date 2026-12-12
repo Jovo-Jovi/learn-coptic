@@ -195,8 +195,8 @@ Partial coverage. 8,635 illustrated words is not a goal.
       `provenance: { model, prompt, date }` — record the prompt
 - [ ] One prompt template and one palette for the whole set; fill in
       themed batches so a half-illustrated letter page never ships
-- [ ] 800×800 WebP, `next/image`, lazy loaded; `alt.ar` on every image
-- [ ] Validator does not require art on harvest rows
+- [x] 800×800 WebP, `next/image`, lazy loaded; `alt.ar` on every image
+- [x] Validator does not require art on harvest rows
 
 ### S15 · Grammar lesson UI
 Owner notes 10/10 are in `grammar-rules.json`. Each point’s sections are
