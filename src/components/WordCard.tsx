@@ -68,7 +68,9 @@ export function WordCard({ word }: { word: WordCardModel }) {
             className="word-coptic glyph-fill text-glyph-word inline-block leading-none sm:text-glyph-word-md"
           />
           {reading ? (
-            <span className="text-sm text-text-dim">{reading}</span>
+            <span className={cn("text-sm", isDrill ? "text-text" : "text-text-dim")}>
+              {reading}
+            </span>
           ) : null}
           {isDrill ? (
             <span className="text-sm font-medium text-text">

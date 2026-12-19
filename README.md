@@ -63,6 +63,8 @@ Phone-first. Dark by default. يشتغل في المتصفح اللي عندك.
 
 ![النطق واللفظ](docs/screenshots/pronunciation.png)
 
+![تعلّم الحروف القبطية البحيرية](docs/screenshots/home.png)
+
 ## لمين
 
 شماس بيتعلّم الحروف. مدرّس باعت لينك في جروب الكنيسة. حد كبر وهو
@@ -96,8 +98,9 @@ by Zod before the site builds:
 
 ## Next
 
-Prayer audio synced to the lines. Pictures for the teaching-set nouns, not
-the whole dictionary.
+Pictures for the teaching-set nouns, not the whole dictionary. Synced
+playback is already in the product and stays silent until the developer
+adds a recording.
 
 ## Stack
 
