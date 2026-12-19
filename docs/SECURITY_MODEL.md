@@ -31,8 +31,7 @@ reaches the browser or a commit.
   middleware (`docs/security.md`).
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`,
   `Permissions-Policy: camera=(), microphone=(), geolocation=(), clipboard-write=(self)`.
-- `Strict-Transport-Security` is not set by the app; Vercel serves its own on its domain. The launch task (T12)
-  reads the live headers against `docs/method/READINESS.md` and records what it finds.
+- Every route sends `Strict-Transport-Security: max-age=31536000`. `X-Powered-By` is not sent.
 
 Everything is served from the site itself: no outside script, font, image, audio or analytics host. A change that
 needs one changes the CSP and is a signed OD.

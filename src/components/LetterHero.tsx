@@ -30,9 +30,9 @@ export function LetterHero({ letter }: { letter: Letter }) {
       <button
         type="button"
         onClick={() => void copy()}
-        aria-label="نسخ الحرف"
         className="relative z-10 rounded-[24px] px-6 py-4 select-all focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
       >
+        <span className="sr-only">نسخ الحرف</span>
         <span className="flex flex-col items-center gap-6">
           <span className="flex flex-col items-center gap-2">
             <span className="text-sm font-semibold text-text">كبير</span>

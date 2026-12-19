@@ -1,3 +1,12 @@
+## 2026-12-12 · T12 · Production readiness
+Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
+- Every route sends `Strict-Transport-Security: max-age=31536000`, and `X-Powered-By` is not sent. No feature was added. There is no T13. G-Readiness is not ticked.
+- S17's GATE stays the developer's merge of G-Checks and is not ticked.
+  G-Tests stays the developer's merge of the T04 unit and is not ticked.
+  G-Lessons is the T07 unit's merge and is not ticked.
+  G-Art stays the developer's merge of the T10 unit and is not ticked.
+  G-Prayer-Audio is this unit's merge and is not ticked.
+
 ## 2026-12-12 · T11 · Synced prayer audio
 Model: Cursor Grok 4.7 | Commit: uncommitted | Result: pass
 - A prayer page plays its full recording only when that local file is on disk and every line has a start and an end; otherwise the page stays as it is. No audio file was added. `khen-efran` is not played. T12 is next. Both mp3s are still absent.

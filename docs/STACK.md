@@ -26,6 +26,8 @@ decision (OD), never part of a feature task.
 There is no backend, no database, no sign-in, no route handler, no payment and no analytics. DEV_OS's backend,
 storage and Firebase modules are not used (`devos/answers.json` `modules` are all `none`).
 
+Rolling back production is reverting that merge on `main`, and the push deploys the previous revision (OD-04).
+
 ## 2. Package manager: npm only (OD-34)
 
 - **npm is the only package manager** for the developer, the checks and the Vercel production build.
